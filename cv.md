@@ -58,6 +58,11 @@ Managed help calls promptly, diagnosing and resolving desktop hardware and softw
 - **1st Level Team Leader (Network Operations)/1st Level Network Operations Engineer**, PSINet UK Ltd., Docklands, London
 - **Systems Support Officer**, Lord Chancellor's Department, Holborn, London
 
+## Education
+**MSc Enterprise IT Management with Distinction**<br>
+University of Essex<br>
+April 2024 – August 2026
+
 ## Certifications
 - Microsoft Information Protection & Compliance Administrator Associate
 - Microsoft 365 Fundamentals
