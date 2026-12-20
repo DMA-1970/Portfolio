@@ -434,37 +434,8 @@
 
             </p>
 
-            <p><a href="Interpretation_E-Portfolio.docx" class="project-link" target="_blank" onclick="openInWordWeb(event, this.href)">📄 View Assignment Document in Word Web (Interpretation_E-Portfolio.docx)</a></p>
+            <p><a href="Interpretation_E-Portfolio.docx" class="project-link" download>📄 Download Assignment Document (Interpretation_E-Portfolio.docx)</a></p>
 
-            <script>
-
-              function openInWordWeb(event, filePath) {
-
-                // Check if file is accessible via HTTP/HTTPS (hosted online)
-
-                if (filePath.startsWith('http://') || filePath.startsWith('https://')) {
-
-                  event.preventDefault();
-
-                  // Use Office Online viewer for online files
-
-                  window.open('https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(filePath), '_blank');
-
-                } else {
-
-                  // For local files, try to open in Word Web if available
-
-                  // Otherwise, it will download/open in local Word
-
-                  // To use Word Web with local files, upload to OneDrive/SharePoint and use the shareable link
-
-                  // Example: Replace filePath with: 'https://yourdomain.sharepoint.com/.../Interpretation_E-Portfolio.docx'
-
-                }
-
-              }
-
-            </script>
 
           </div>
 
