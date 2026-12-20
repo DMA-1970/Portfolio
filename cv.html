@@ -28,484 +28,308 @@
             align-items: center;
         }
 
+
         .cv-container {
-            background: #ffffff;
+            width: 100%;
             max-width: 1000px;
-            width: 100%;
-            min-height: 1200px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-        }
-
-        /* Sidebar Styling */
-        .sidebar {
-            width: 35%;
-            background: #2c3e50;
-            color: #ffffff;
-            padding: 50px 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .profile-image {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #ffffff;
-            margin-bottom: 30px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .name-info { width: 100%; container-type: inline-size; }
-
-        .name-info h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: min(28px, 11cqi);
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            color: #ffffff;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
-
-        .name-info .title {
-            font-size: 14px;
-            color: #bdc3c7;
-            font-weight: 400;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 40px;
-        }
-
-        .contact-info {
-            width: 100%;
-            text-align: left;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-
-        .contact-icon {
-            width: 20px;
-            height: 20px;
-            margin-right: 15px;
-            font-size: 14px;
-            color: #bdc3c7;
-        }
-
-        .contact-item a {
-            color: #bdc3c7;
-            text-decoration: none;
-        }
-
-        .contact-item a:hover {
-            color: #ffffff;
-        }
-
-        /* Main Content */
-        .content {
-            width: 65%;
-            padding: 50px 60px;
-            background: #ffffff;
-            position: relative;
-        }
-
-        /* Leaf decoration */
-        .leaf-decoration {
-            position: absolute;
-            top: 30px;
-            right: 30px;
-            width: 80px;
-            height: 80px;
-            opacity: 0.1;
-        }
-
-        /* Summary Section */
-        .summary {
-            margin-bottom: 40px;
-            color: #2c3e50;
-            line-height: 1.7;
-            font-size: 16px;
-        }
-
-        /* Section Styling */
-        .section {
-            margin-bottom: 40px;
-        }
-
-        .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 20px;
-            font-weight: 600;
-            color: #2c3e50;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 25px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #2c3e50;
-        }
-
-        /* Experience Items */
-        .experience-item {
-            margin-bottom: 35px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #ecf0f1;
-        }
-
-        .experience-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .job-header {
-            margin-bottom: 15px;
-        }
-
-        .job-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 18px;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 5px;
-        }
-
-        .job-company {
-            font-size: 15px;
-            color: #7f8c8d;
-            margin-bottom: 5px;
-            font-weight: 500;
-        }
-
-        .job-duration {
-            font-size: 14px;
-            color: #95a5a6;
-            font-style: italic;
-            font-weight: 500;
-        }
-
-        .job-achievements {
-            list-style: none;
-            margin-top: 15px;
-        }
-
-        .job-achievements li {
-            position: relative;
-            padding-left: 25px;
-            margin-bottom: 10px;
             color: #34495e;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,.1);
             font-size: 15px;
-            line-height: 1.6;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
         }
-
-        .job-achievements li:before {
-            content: '▸';
-            color: #2c3e50;
-            position: absolute;
-            left: 0;
-            font-weight: bold;
-            font-size: 16px;
+        .intro { display:grid; grid-template-columns:35% 1fr; }
+        header {
+            padding: 36px 24px;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            gap: 14px;
         }
-
-        /* Education Items */
-        .education-item {
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #f1f5f9;
+        .profile-image {
+            width:150px;
+            height:150px;
+            object-fit:cover;
+            border:5px solid white;
+            border-radius:50%;
+            box-shadow:0 8px 25px rgba(0,0,0,.2);
         }
-
-        .education-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .degree {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 15px;
-            font-weight: 600;
-            color: #1e293b;
-            margin-bottom: 4px;
-        }
-
-        .institution {
-            font-size: 14px;
-            color: #64748b;
-            margin-bottom: 2px;
-        }
-
-        .graduation-year {
-            font-size: 13px;
-            color: #94a3b8;
-            font-style: italic;
-        }
-
-        /* Skills */
-        .skills-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .skill-item {
-            font-size: 14px;
-            color: #475569;
-            padding: 6px 0;
-        }
-
-        /* Awards */
-        .award-item {
-            margin-bottom: 15px;
-        }
-
-        .award-name {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: #1e293b;
-            margin-bottom: 2px;
-        }
-
-        .award-organization {
-            font-size: 13px;
-            color: #64748b;
-            margin-bottom: 2px;
-        }
-
-        .award-year {
-            font-size: 12px;
-            color: #94a3b8;
-            font-style: italic;
-        }
-
-        /* Back button */
+        h1,h2,h3,h4,.metric { font-family:Montserrat, sans-serif; line-height:1.3; color:#2c3e50; }
+        h1 { color:white; font-size:clamp(1.6rem,3vw,1.95rem); letter-spacing:-1px; font-weight:600; text-wrap:balance; }
+        .title { color:#edf3fa; font-size:1.05rem; }
+        .domains { text-wrap:balance; font-size:14px; color:#dae5ef; }
+        a { color:#205074; text-underline-offset:3px; }
+        a:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+        header a { color:white; display:block; padding:3px; }
         .back-btn {
-            position: fixed;
-            top: 30px;
-            left: 30px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
-            padding: 12px 20px;
-            text-decoration: none;
-            color: #1e293b;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display:inline-block;
+            border-radius:9px;
+            padding:8px 15px;
+            background:white;
+            color:#2c3e50;
+            box-shadow:0 3px 12px rgba(0,0,0,.12);
+            text-decoration:none;
+            font-weight:600;
         }
-
-        .back-btn:hover {
-            background: rgba(255, 255, 255, 1);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        .back-btn { position:absolute; top:6px; left:16px; font-size:14px; }
+        .back-btn:hover { text-decoration:underline; }
+        body { padding-top:55px; }
+        .summary { padding: 38px clamp(24px,4vw,48px); align-self:center; font-size:16px; line-height:1.7; }
+        .summary p + p { margin-top:14px; }
+        .content { padding:32px clamp(18px,5vw,56px) 48px; }
+        section + section, footer { margin-top:34px; }
+        h2 { font-size:20px; text-transform:uppercase; letter-spacing:1px; font-weight:600; border-bottom:3px solid; padding-bottom:9px; margin-bottom:18px; }
+        h3 { font-size:18px; }
+        h4 { margin:20px 0 9px; font-size:16px; }
+        ul { padding-left:20px; }
+        li { padding-left:3px; margin-bottom:7px; }
+        li::marker { color:#23614d; }
+        .cards, .skills { display:grid; gap:12px; padding:0; list-style:none; grid-auto-rows:1fr; }
+        .cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+        .cards li {
+            display:flex;
+            align-items:center;
+            flex-direction:column;
+            text-align:center;
+            padding:17px 10px;
+            border:1px solid #cfdce4;
+            background:linear-gradient(145deg,rgba(223,237,245,.68),rgba(255,255,255,.8));
+            backdrop-filter:blur(8px);
+            border-radius:12px;
+            box-shadow:0 5px 16px rgba(44,62,80,.08);
+            margin:0;
+            line-height:1.4;
+            text-wrap:balance;
         }
-
-        /* Responsive Design */
+        .metric { font-weight:600; font-size:32px; color:#18604b; margin-bottom:5px; }
+        .cards small { color:#475569; font-size:13px; margin-top:auto; padding-top:9px; }
+        .skills { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 26px; grid-auto-rows:auto; }
+        .skills li { border-bottom:1px solid #dbe3ea; padding:7px 0; margin:0; }
+        article + article { margin-top:28px; padding-top:26px; border-top:1px solid #cfdce4; }
+        .job-header { margin-bottom:12px; }
+        .dates { color:#526478; font-size:14px; font-style:italic; }
+        footer { border-top:1px solid #cfdce4; padding-top:16px; }
+        @media (max-width: 980px) {
+            .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        }
         @media (max-width: 768px) {
-            body {
-                padding: 20px 10px;
-            }
-
-            .cv-container {
-                max-width: 100%;
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-                padding: 40px 30px;
-            }
-
-            .content {
-                width: 100%;
-                padding: 40px 30px;
-            }
-
-            .profile-image {
-                width: 120px;
-                height: 120px;
-            }
-
-            .name-info h1 {
-                font-size: 24px;
-                letter-spacing: 2px;
-            }
-
-            .leaf-decoration {
-                width: 60px;
-                height: 60px;
-                top: 20px;
-                right: 20px;
-            }
-
-            .back-btn {
-                top: 15px;
-                left: 15px;
-                padding: 10px 16px;
-                font-size: 14px;
-            }
+            body { padding-inline:10px; }
+            .intro { display:block; }
+            .summary { padding:28px 20px 0; }
+            .profile-image { width:120px; height:120px; }
+            header { padding:25px 16px; }
         }
-
-
-        .sidebar, .content, .contact-info { min-width: 0; overflow-wrap: anywhere; }
-        .sidebar { padding-inline: clamp(20px, 3vw, 40px); }
-        .contact-info { max-width: 100%; }
-        .contact-icon { flex: none; }
-        .downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-        .downloads a { padding: 10px 14px; background: white; border-radius: 7px; color: #24394c; font-weight: 600; text-decoration: none; }
-        .downloads a:hover, .downloads a:focus-visible { text-decoration: underline; }
-        .side-details { width: 100%; text-align: left; font-size: 14px; line-height: 1.55; }
-        .side-details h2 { font: 600 16px Montserrat, sans-serif; margin: 32px 0 14px; padding-bottom: 9px; border-bottom: 1px solid #8295a6; }
-        .side-details p, .side-details a { color: #edf3fa; display: block; margin: 12px 0; }
-        .job-company, .job-duration, .graduation-year, .institution { color: #526478; }
-        .summary p + p, .research { margin-top: 14px; }
-        .research { color: #34495e; font-size: 15px; line-height: 1.6; }
-        .research a { color: inherit; }
-        .leaf-decoration { pointer-events: none; }
-        .back-btn { position: absolute; top: 8px; left: 12px; padding: 7px 12px; }
-        @media (max-width: 768px) {
-            body { padding-top: 50px; }
-            .sidebar { display: contents; }
-            .identity, .side-details { background: #2c3e50; color: white; padding: 28px 22px; }
-            .identity { text-align: center; }
-            .contact-info { width: fit-content; margin: auto; }
-            .side-details { order: 2; }
-            .side-details h2:first-child { margin-top: 0; }
-            .content { padding: 30px 22px; }
-            .name-info .title { margin-bottom: 22px; }
+        @media (max-width: 600px) {
+            .skills { grid-template-columns:1fr; }
+            h2 { font-size:18px; }
         }
-        @page { size: A4; margin: 15mm; }
+        @media (max-width: 480px) {
+            .cards { grid-template-columns:1fr; }
+        }
+        @page { size:A4; margin:12mm 15mm; }
         @media print {
-            body, .cv-container, .sidebar, .content, .identity, .side-details {
-                display: block; color: #182d40; background: white; padding: 0; width: auto;
-                min-height: 0; max-width: none; overflow: visible; box-shadow: none;
-            }
-            .cv-container { display: flex; flex-direction: column; }
-            .sidebar { display: contents; }
-            .side-details { order: 2; }
-            .leaf-decoration, .back-btn, .downloads, .profile-image, .contact-icon, .related { display: none; }
-            .name-info h1, .name-info .title, .contact-item a, .side-details p { color: #182d40; }
-            .name-info h1 { font-size: 19pt; }
-            .contact-info { width: auto; }
-            .contact-item { display: inline-block; margin: 0 4pt 6pt; font-size: 9pt; }
-            .section, .summary, .experience-item, .job-header, .name-info .title { margin: 0 0 8pt; padding: 0; }
-            .section-title, .side-details h2 { font-size: 12pt; margin: 8pt 0; padding-bottom: 3pt; }
-            .job-achievements { margin-top: 4pt; }
-            .summary p, .job-achievements li, .side-details p, .research { font-size: 10pt; line-height: 1.24; margin: 2pt 0; }
-            .job-title { font-size: 11pt; }
-            .job-company, .job-duration, .job-title { margin-bottom: 1pt; }
-            .job-company, .job-duration { font-size: 10pt; }
-            .name-info h1 { margin-bottom: 3pt; }
-            .side-details p { display: inline; }
-            .side-details p + p::before { content: " / "; }
-            .side-details { font-size: 10pt; line-height: 1.3; }
-            h2, .job-header { break-after: avoid; }
-            li, .job-header, .education-item, p { break-inside: avoid; }
+            body,.cv-container,.intro,header,.summary,.content { display:block; padding:0; margin:0; width:auto; min-height:0; font-size:10pt; line-height:1.35; }
+            * { box-shadow:none !important; background:white !important; color:#172d40 !important; backdrop-filter:none !important; }
+            .back-btn,.profile-image,footer,.more { display:none; }
+            h1 { font-size:19pt; }
+            .domains, header a, .dates { font-size:9pt; }
+            header a { display:inline-block; }
+            h2 { font-size:12pt; margin:12pt 0 6pt; padding-bottom:3pt; border-width:1pt; }
+            h3 { font-size:11pt; }
+            h4 { margin:6pt 0 3pt; font-size:10pt; }
+            .summary p + p, section + section, article + article { margin-top:6pt; }
+            article + article { padding-top:6pt; }
+            li { font-size:9.5pt; line-height:1.24; margin-bottom:2pt; }
+            .job-header { margin-bottom:3pt; }
+            .cards { grid-template-columns:repeat(4,1fr); gap:5pt; font-size:9pt; }
+            .metric { font-size:17pt; }
+            .cards li { padding:6pt 4pt; border-radius:4pt; }
+            .cards small { font-size:8pt; padding-top:4pt; }
+            .skills { grid-template-columns:repeat(2,1fr); }
+            .skills li { padding:2pt 0; }
+            h2,h3,h4,.job-header { break-after:avoid; }
+            .cards,.skills,.job-header,li,p { break-inside:avoid; }
         }
     </style>
 </head>
-
 <body>
-    <a href="index.html" class="back-btn">← Back to Home</a>
-
-    <div class="cv-container">
-        <!-- Sidebar -->
-        <div class="sidebar">
-          <div class="identity">
+    <a class="back-btn" href="index.html">&larr; Back to Home</a>
+    <main class="cv-container">
+    <div class="intro">
+        <header>
             <img src="assets/050324-3.578-2.jpg" alt="David Mobolaji Abiodun MSc" class="profile-image">
-
-            <div class="name-info">
-                <h1>David Mobolaji Abiodun&nbsp;<span style="font-size: 0.75em; text-transform: none;">MSc</span></h1>
-                <div class="title">Enterprise Technology Leader</div>
+            <h1>David Mobolaji Abiodun&nbsp;<span style="font-size:0.75em">MSc</span></h1>
+            <p class="title">Enterprise Technology Leader</p>
+            <p class="domains">Technology Strategy | Enterprise Governance | Digital Transformation | Cybersecurity | Operational Resilience</p>
+            <div>London, United Kingdom<br>
+                <a href="mailto:david@abiodun.co.uk">david@abiodun.co.uk</a>
+                <a href="https://www.linkedin.com/in/david-abiodun-msc-17912a21/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
             </div>
-
-            <div class="contact-info">
-                <div class="contact-item">
-                    <div class="contact-icon" aria-hidden="true">📞</div>
-                    <a href="tel:+447932732435">(+44) 7932 732435</a>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon" aria-hidden="true">✉</div>
-                    <a href="mailto:david@abiodun.co.uk">david@abiodun.co.uk</a>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon" aria-hidden="true">💼</div>
-                    <span><a href="https://www.linkedin.com/in/david-abiodun-msc-17912a21/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></span>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon" aria-hidden="true">📍</div>
-                    <span>Edmonton, UK N9 7JA</span>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon" aria-hidden="true">🚗</div>
-                    <span>Full UK driving licence</span>
-                </div>
-            </div>
-        <nav class="downloads" aria-label="Download CV">
-                <a href="David_Abiodun_CV.pdf" download>PDF CV</a>
-                <a href="David_Abiodun_CV.docx" download>Word CV</a>
-            </nav>
-          </div>
-          <div class="side-details">
-<h2>Core competencies</h2>
-<p>Technology strategy and investment planning</p>
-<p>International team leadership and resource allocation</p>
-<p>Budget management, procurement and supplier risk</p>
-<p>Cybersecurity, regulatory compliance and operational resilience</p>
-<p>Service transformation, automation and AI governance</p>
-<h2>Certifications</h2>
-<p>Microsoft Certified: Cybersecurity Architect Expert (SC-100) · 2026</p>
-<p>Microsoft Certified: Identity and Access Administrator Associate (SC-300) · 2026</p>
-<p>Microsoft Certified: Information Protection and Compliance Administrator Associate (SC-400) · 2024</p>
-<p>ITIL® 4 Foundation · 2024</p>
-<p>Microsoft Certified: Azure Fundamentals (AZ-900) · 2024</p>
-<p>Microsoft Certified: Microsoft 365 Fundamentals (MS-900) · 2024</p>
-<h2>Technical skills</h2>
-<p>Microsoft Azure, Microsoft 365 and Entra ID</p>
-<p>Intune, Defender for Endpoint and Microsoft Purview</p>
-<p>VMware, Citrix, PowerShell and Python</p>
-<nav class="related" aria-label="Supporting evidence">
-<h2>Portfolio</h2>
-<a href="WorkProjects.html">Professional projects</a>
-<a href="continuous-development.html">Development and memberships</a>
-<a href="university-of-essex.html">Academic portfolio</a>
-</nav></div></div>
-        <!-- Main Content -->
-        <main class="content">
-            <!-- Leaf decoration -->
-            <svg aria-hidden="true" class="leaf-decoration" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <path d="M50 10 C20 20, 10 50, 50 90 C90 50, 80 20, 50 10 Z" fill="#27ae60" opacity="0.6"/>
-                <path d="M50 10 L50 90" stroke="#2c3e50" stroke-width="2" opacity="0.8"/>
-                <path d="M30 35 Q50 40, 50 90" stroke="#2c3e50" stroke-width="1" opacity="0.6" fill="none"/>
-                <path d="M70 35 Q50 40, 50 90" stroke="#2c3e50" stroke-width="1" opacity="0.6" fill="none"/>
-            </svg>
-
-<section class="section"><h2 class="section-title">Executive profile</h2>
-<div class="summary"><p>I have led technology operations across financial services, wealth management and international legal services. In more than two decades of technology work, I have helped organisations bring technology services in-house, expand internationally and strengthen operational resilience. My responsibilities have included technology budgets, supplier negotiations and investment planning in regulated environments.</p><p>I managed a 48-person, follow-the-sun IT service desk through team leads and supervisors, with accountability for service performance, escalations and change management. I work with security, compliance and business leaders to translate regulatory expectations into practical controls and give executives the evidence to make investment decisions.</p></div></section>
-<section class="section"><h2 class="section-title">Employment history</h2>
-<article class="experience-item"><div class="job-header"><h3 class="job-title">Enterprise Technology Manager</h3><div class="job-company">MillTechFX</div><div class="job-duration">July 2024 – Present</div></div>
-<ul class="job-achievements"><li>Defined enterprise technology strategy and led the move from outsourced support to an internal team covering first- through third-line services. Service redesign and automation helped raise SLA attainment from 83% to 99%.</li><li>Reduced recurring cloud costs by approximately 35% by resizing Azure resources and reserving capacity to match demand.</li><li>Automated onboarding, changes to access and account removal in Microsoft Entra ID, reducing the administrative effort for selected tasks by approximately 40%.</li><li>Raised Microsoft Secure Score from 53% to 77% through identity protection, application consent controls and a staged Microsoft Defender for Endpoint rollout.</li><li>Worked with the CISO on ISO 27001, GDPR and SOC 2 controls. Provided governance for AI adoption, including usage, expenditure and data protection.</li><li>Led technology planning for expansion in New York and London, coordinating suppliers, connectivity, workplace technology and operational handover.</li><li>Negotiated with strategic suppliers and produced executive reports to support board decisions on investment, operational planning and risk.</li></ul></article>
-<article class="experience-item"><div class="job-header"><h3 class="job-title">UK IT Manager</h3><div class="job-company">BOS Wealth Management Europe, City of London</div><div class="job-duration">October 2019 – June 2024</div></div>
-<ul class="job-achievements"><li>Directed London IT operations, managed technology budgets and reported on performance. Coordinated projects with colleagues in Singapore and Luxembourg.</li><li>Designed and deployed hybrid infrastructure with failover from London to Luxembourg to support business continuity and data sovereignty.</li><li>Designed and managed a follow-the-sun support model across locations, establishing handovers to extend service coverage.</li><li>Worked with auditors and compliance teams on Microsoft Purview controls for data retention and protection, addressing GDPR and the regulatory expectations of the FCA, MAS and CSSF.</li><li>Reviewed supplier contracts and third-party support arrangements, tested disaster recovery and helped staff move to remote working during the pandemic.</li></ul></article>
-<article class="experience-item"><div class="job-header"><h3 class="job-title">Infrastructure Analyst</h3><div class="job-company">JA Kemp LLP, City of London</div><div class="job-duration">August 2016 – September 2019</div></div>
-<ul class="job-achievements"><li>Modernised VMware infrastructure and maintained Citrix XenDesktop and XenApp services for an international intellectual property practice.</li><li>Improved business continuity, endpoint encryption and email protection. Supported technology delivery for office moves and expansion.</li></ul></article>
-<article class="experience-item"><div class="job-header"><h3 class="job-title">Network &amp; Desktop Analyst</h3><div class="job-company">Covington &amp; Burling LLP, City of London</div><div class="job-duration">December 2013 – August 2016</div></div>
-<ul class="job-achievements"><li>Oversaw a £300,000 conference room upgrade and configured video conferencing for internal and external meetings.</li><li>Supported servers, networks and mobile devices, provided cover for the Belgium office and responded to critical incidents on call.</li></ul></article>
+        </header>
+<section class="summary">
+<h2>Executive Profile</h2>
+<p>Enterprise Technology Leader with over two decades of experience spanning financial services, wealth management, international legal services, telecommunications and the public sector. Experienced in developing technology strategy, directing enterprise operations and delivering business transformation within complex, multinational environments.</p>
+<p>Proven track record of establishing in-house technology functions, leading international service operations, managing technology expenditure and strengthening organisational resilience. Extensive experience in technology governance across the United Kingdom, Singapore and Luxembourg, supporting regulatory expectations associated with the FCA, MAS and CSSF.</p>
+<p>Combines commercial judgement, international leadership and technical expertise with an MSc in Enterprise IT Management with Distinction and Microsoft Cybersecurity Architect Expert certification. Committed to aligning technology investment with business strategy, operational resilience and sustainable organisational growth.</p>
 </section>
-<section class="section"><h2 class="section-title">Earlier career</h2>
-<ul class="job-achievements"><li>Lead Systems Administrator — Tollon Limited</li><li>Internet/Network Operations Engineer — Colt Telecommunications</li><li>Network Operations Team Leader — Primus</li><li>1st Level Team Leader and Network Operations Engineer — PSINet UK Ltd.</li><li>Systems Support Officer — Lord Chancellor’s Department</li></ul></section>
-<section class="section"><h2 class="section-title">Education and research</h2>
-<div class="education-item"><div class="degree">MSc Enterprise IT Management with Distinction</div><div class="institution">University of Essex</div><div class="graduation-year">April 2024 – August 2026</div><p class="research">As a member of the inaugural cohort, I served as Computing Student Representative. For my research, I developed the Automated Multi-Cloud Compliance Assurance Framework (<a href="https://dma-1970.github.io/AMCAF/index.html" target="_blank" rel="noopener noreferrer">AMCAF</a>), a Python prototype for a 20-control model tested across AWS, Microsoft Azure and Google Cloud.</p></div></section>
+</div>
+<div class="content">
+<section class="">
+<h2>Selected Career Achievements</h2>
+<ul class="cards">
+    <li><span class="metric">99%</span><strong>SLA Attainment</strong><small>Improved from 83%</small></li>
+    <li><span class="metric">35%</span><strong>Cloud Cost Reduction</strong><small>Cloud expenditure optimisation</small></li>
+    <li><span class="metric">48</span><strong>International Team Leadership</strong><small>Follow-the-sun service operations</small></li>
+    <li><span class="metric">20+</span><strong>Years of Experience</strong><small>Cross-sector technology leadership</small></li>
+</ul></section>
+<section class="">
+<h2>Core Leadership Competencies</h2>
+<ul class="skills">
+    <li>Enterprise Technology Strategy</li>
+    <li>Technology Governance and Risk</li>
+    <li>Digital Transformation</li>
+    <li>Cybersecurity and Information Assurance</li>
+    <li>CAPEX and OPEX Management</li>
+    <li>Operational Resilience and Disaster Recovery</li>
+    <li>International Team Leadership</li>
+    <li>Regulatory Compliance and Audit</li>
+    <li>Cloud Strategy and Governance</li>
+    <li>Supplier and Commercial Management</li>
+    <li>Executive Stakeholder Engagement</li>
+    <li>Identity and Access Governance</li>
+    <li>IT Service Management</li>
+    <li>AI Governance and Automation</li>
+</ul>
+</section>
+<section class="">
+<h2>Professional Experience</h2>
+<article>
+<div class="job-header"><h3>Enterprise Technology Manager</h3>
+<p>MillTech | London, United Kingdom</p>
+<p class="dates">July 2024 – Present</p></div>
+<p>Responsible for the strategic development, governance and operational delivery of the Enterprise Technology function within a regulated financial technology organisation, supporting business growth across the United Kingdom and United States.</p>
+<h4>Strategic Leadership and Governance</h4>
+<ul class="">
+    <li>Define and deliver enterprise technology strategy aligned with business objectives, regulatory obligations, operational resilience and organisational growth.</li>
+    <li>Established an in-house Enterprise Technology function, successfully transitioning services from an outsourced operating model and strengthening internal accountability.</li>
+    <li>Manage technology budgets, CAPEX and OPEX planning, procurement, supplier relationships and commercial negotiations.</li>
+    <li>Partner with the CISO and senior stakeholders to strengthen cybersecurity governance, regulatory assurance and technology risk management.</li>
+    <li>Produce executive reporting, performance metrics and technology investment recommendations to support strategic decision-making.</li>
+    <li>Provide governance for the responsible use of emerging technologies.</li>
+</ul>
+<h4>Business Transformation and International Expansion</h4>
+<ul class="">
+    <li>Led technology delivery for international business expansion.</li>
+    <li>Led workplace technology planning to support business growth in the UK.</li>
+    <li>Directed the modernisation of enterprise applications, cloud services and the digital workplace.</li>
+    <li>Oversaw access governance throughout the employee lifecycle.</li>
+    <li>Oversee business continuity, disaster recovery, technology risk and third-party assurance activities.</li>
+</ul>
+<h4>Selected Achievements</h4>
+<ul class="">
+    <li>Increased SLA attainment from <strong>83% to 99%</strong> through service redesign, automation and improved operational governance.</li>
+    <li>Reduced cloud expenditure by <strong>35%</strong> through more efficient use of resources and commercial planning.</li>
+    <li>Strengthened the organisation's cybersecurity posture through targeted security improvements, enhanced identity governance and closer alignment with information security objectives.</li>
+    <li>Improved commercial efficiency by consolidating technology services and supplier arrangements.</li>
+    <li>Established structured technology performance reporting, operational documentation and continual service improvement processes.</li>
+</ul>
+</article>
+<article>
+<div class="job-header"><h3>UK IT Manager</h3>
+<p>BOS Wealth Management Europe | London, United Kingdom</p>
+<p class="dates">October 2019 – June 2024</p></div>
+<p>Responsible for UK technology operations, infrastructure strategy, information security and regulatory technology controls within an international wealth management organisation, working closely with stakeholders across London, Luxembourg and Singapore.</p>
+<h4>Technology Governance and Regulatory Assurance</h4>
+<ul class="">
+    <li>Directed UK technology operations in alignment with international group standards and regulatory expectations associated with the Financial Conduct Authority, Monetary Authority of Singapore and Luxembourg's Commission de Surveillance du Secteur Financier.</li>
+    <li>Undertook Local Information Security Officer (LISO) responsibilities, supporting information security governance, risk assessment and regulatory assurance.</li>
+    <li>Partnered with internal and external auditors, compliance teams and international stakeholders to implement technology controls and manage remediation activities.</li>
+    <li>Strengthened information protection, retention and data governance to support compliance and audit readiness.</li>
+    <li>Managed critical technology suppliers, procurement and third-party service arrangements.</li>
+</ul>
+<h4>International Leadership and Service Management</h4>
+<ul class="">
+    <li>Led a <strong>48-person</strong>, follow-the-sun international IT service desk through team leads and supervisors, supporting 24-hour service delivery.</li>
+    <li>Held accountability for service performance, resource allocation, operational escalations, change management and continual service improvement.</li>
+    <li>Coordinated technology initiatives across international teams to maintain consistency with group technology and information security standards.</li>
+</ul>
+<h4>Infrastructure Transformation and Operational Resilience</h4>
+<ul class="">
+    <li>Led the development of resilient technology services to support international operations.</li>
+    <li>Strengthened business continuity through recovery planning and assurance.</li>
+    <li>Improved physical and information security in line with organisational requirements.</li>
+    <li>Managed technology delivery for workplace transformation.</li>
+</ul>
+</article>
+<article>
+<div class="job-header"><h3>Infrastructure Analyst</h3>
+<p>J A Kemp LLP | London, United Kingdom</p>
+<p class="dates">August 2016 – September 2019</p></div>
+<ul class="">
+    <li>Managed and optimised technology services supporting business-critical legal work.</li>
+    <li>Maintained secure access to applications and digital workplace services.</li>
+    <li>Contributed to information security, business continuity and operational resilience.</li>
+    <li>Supported technology delivery for international office expansion.</li>
+    <li>Maintained infrastructure supporting the confidentiality and availability of sensitive client and intellectual property information.</li>
+</ul>
+</article>
+<article>
+<div class="job-header"><h3>Network and Desktop Analyst</h3>
+<p>Covington &amp; Burling LLP | London, United Kingdom</p>
+<p class="dates">December 2013 – August 2016</p></div>
+<ul class="">
+    <li>Supported enterprise technology services within an international US-headquartered law firm.</li>
+    <li>Delivered network, desktop and application support to legal professionals and business services teams.</li>
+    <li>Supported technology operations within an environment handling confidential client information and sensitive legal matters.</li>
+    <li>Oversaw a significant workplace technology upgrade, modernising collaboration capabilities within an international legal services environment.</li>
+    <li>Provided international operational support and responded to critical incidents.</li>
+</ul>
+</article>
+</section>
+<section class="">
+<h2>Earlier Career</h2>
+<ul class="">
+    <li>Lead Systems Administrator — Tollon Limited</li>
+    <li>Internet/Network Operations Engineer — Colt Telecommunications</li>
+    <li>Network Operations Team Leader — Primus</li>
+    <li>1st Level Team Leader and Network Operations Engineer — PSINet UK Ltd.</li>
+    <li>Systems Support Officer — Lord Chancellor’s Department</li>
+</ul>
+</section>
+<section class="">
+<h2>Education</h2>
+<div class="job-header">
+<h3><a href="university-of-essex.html">MSc Enterprise IT Management with Distinction</a></h3>
+<p>University of Essex</p>
+<p class="dates">April 2024 – August 2026</p>
+</div>
+<ul class="">
+    <li>Member of the inaugural programme cohort.</li>
+    <li>Computing Student Representative.</li>
+    <li>Dissertation: Automated Multi-Cloud Compliance Assurance Framework (<a href="https://dma-1970.github.io/AMCAF/index.html" target="_blank" rel="noopener noreferrer">AMCAF</a>).</li>
+    <li>Research focused on automated regulatory control validation across AWS, Microsoft Azure and Google Cloud Platform.</li>
+</ul>
+</section>
+<section class="">
+<h2>Professional Certifications</h2>
+<ul class="">
+    <li>Microsoft Certified: Cybersecurity Architect Expert</li>
+    <li>Microsoft Certified: Identity and Access Administrator Associate</li>
+    <li>Microsoft Certified: Azure Fundamentals</li>
+    <li>Microsoft 365 Certified: Fundamentals</li>
+    <li>ITIL® 4 Foundation</li>
+</ul>
+<p class="more"><a href="continuous-development.html">Full professional development record</a></p>
+</section>
+<footer>
+    <a href="WorkProjects.html">Professional projects</a>
+</footer>
+</div>
 </main>
-    </div>
 </body>
 </html>
