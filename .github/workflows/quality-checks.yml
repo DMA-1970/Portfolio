@@ -2,206 +2,108 @@ name: Quality Checks
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
   schedule:
-    # Run weekly on Mondays at 9 AM UTC
-    - cron: '0 9 * * 1'
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  html-validation:
-    name: HTML Validation
+  html:
+    name: HTML validation
     runs-on: ubuntu-latest
-    
+    timeout-minutes: 10
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-      
-    - name: Setup Java
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: '17'
-        
-    - name: Download HTML validator
-      run: |
-        wget -q https://github.com/validator/validator/releases/latest/download/vnu.jar -O vnu.jar
-        
-    - name: Validate HTML files
-      run: |
-        echo "🔍 Validating HTML files..."
-        find . -name "*.html" -not -path "./.git/*" -not -path "./node_modules/*" | head -20 | while read file; do
-          echo "Validating: $file"
-          java -jar vnu.jar --skip-non-html --format text "$file" || true
-        done
-        
-    - name: HTML Validation Summary
-      run: |
-        echo "✓ HTML validation complete"
-        echo "Check the logs above for any validation errors"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Validate every tracked HTML and HTM file
+        shell: bash
+        run: |
+          git ls-files -z -- ':(icase)*.html' ':(icase)*.htm' > "$RUNNER_TEMP/pages"
+          mapfile -d '' -t pages < "$RUNNER_TEMP/pages"
+          (( ${#pages[@]} > 0 )) || { echo "::error::No HTML files found"; exit 1; }
+          echo "Checking ${#pages[@]} pages"
+          npx --yes html-validate@11.29.0 --formatter stylish "${pages[@]}" > "$RUNNER_TEMP/html.txt" 2>&1
+      - name: Save validation diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: html-validation
+          path: ${{ runner.temp }}/html.txt
+          retention-days: 7
+          if-no-files-found: error
 
-  link-checking:
-    name: Link Checking
+  links:
+    name: Link checking
     runs-on: ubuntu-latest
-    
+    timeout-minutes: 25
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-      
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-        
-    - name: Install lychee link checker
-      run: |
-        curl -LO https://github.com/lycheeverse/lychee/releases/latest/download/lychee-x86_64-unknown-linux-musl.tar.gz
-        tar -xzf lychee-x86_64-unknown-linux-musl.tar.gz
-        sudo mv lychee /usr/local/bin/
-        chmod +x /usr/local/bin/lychee
-        
-    - name: Check for broken links
-      run: |
-        echo "🔗 Checking for broken links..."
-        find . -name "*.html" -not -path "./.git/*" -not -path "./node_modules/*" | head -10 | xargs lychee --no-progress --timeout 10 --max-concurrency 5 --exclude-all --include-path "\.html$" || true
-        
-    - name: Link Check Summary
-      run: |
-        echo "✓ Link checking complete"
-        echo "Review the output above for any broken links"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check all pages (local links only for pull requests)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: >-
+            --no-progress --exclude-all-private --timeout 15 --max-retries 2
+            --max-concurrency 5 --glob-ignore-case
+            ${{ github.event_name == 'pull_request' && '--offline' || '' }}
+            './**/*.html' './**/*.htm'
+          fail: true
+          failIfEmpty: true
+          jobSummary: false
+          output: lychee/links.md
+          token: ''
+      - name: Save link diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: link-checks
+          path: lychee/links.md
+          retention-days: 7
+          if-no-files-found: error
 
-  performance-monitoring:
-    name: Performance Monitoring
+  performance:
+    name: Lighthouse
     runs-on: ubuntu-latest
-    
+    timeout-minutes: 10
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-      
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-        
-    - name: Install Lighthouse
-      run: |
-        npm install -g lighthouse
-        
-    - name: Start local server
-      run: |
-        echo "Starting local server for testing..."
-        python3 -m http.server 8000 &
-        sleep 3
-        
-    - name: Run Lighthouse on main page
-      run: |
-        echo "⚡ Running Lighthouse performance analysis..."
-        lighthouse http://localhost:8000/index.html --output=html --output-path=./lighthouse-report.html --output=json --output-path=./lighthouse-report.json --chrome-flags="--headless --no-sandbox" --quiet || true
-        
-    - name: Extract performance scores
-      run: |
-        if [ -f lighthouse-report.json ]; then
-          echo "📊 Performance Scores:" > performance-summary.txt
-          echo "===================" >> performance-summary.txt
-          node -e "
-            const fs = require('fs');
-            const data = JSON.parse(fs.readFileSync('lighthouse-report.json', 'utf8'));
-            const scores = data.categories;
-            console.log('Performance: ' + Math.round(scores.performance.score * 100));
-            console.log('Accessibility: ' + Math.round(scores.accessibility.score * 100));
-            console.log('Best Practices: ' + Math.round(scores['best-practices'].score * 100));
-            console.log('SEO: ' + Math.round(scores.seo.score * 100));
-          " >> performance-summary.txt || echo "Could not parse scores" >> performance-summary.txt
-          cat performance-summary.txt
-        fi
-        
-    - name: Save Performance Reports to Repository
-      if: always()
-      run: |
-        mkdir -p Reports
-        TIMESTAMP=$(date +%Y%m%d-%H%M%S)
-        DATE_DIR=$(date +%Y/%m)
-        mkdir -p "Reports/performance/$DATE_DIR"
-        
-        # Copy performance reports to Reports folder
-        if [ -f lighthouse-report.html ]; then
-          cp lighthouse-report.html "Reports/performance/$DATE_DIR/lighthouse-report-$TIMESTAMP.html"
-          cp lighthouse-report.html "Reports/performance/latest-report.html"
-        fi
-        
-        if [ -f lighthouse-report.json ]; then
-          cp lighthouse-report.json "Reports/performance/$DATE_DIR/lighthouse-report-$TIMESTAMP.json"
-          cp lighthouse-report.json "Reports/performance/latest-report.json"
-        fi
-        
-        if [ -f performance-summary.txt ]; then
-          cp performance-summary.txt "Reports/performance/$DATE_DIR/performance-summary-$TIMESTAMP.txt"
-          cp performance-summary.txt "Reports/performance/latest-summary.txt"
-        fi
-        
-        echo "Performance reports saved to Reports/performance/$DATE_DIR/"
-        
-    - name: Commit Performance Reports
-      if: always()
-      run: |
-        git config --local user.email "action@github.com"
-        git config --local user.name "GitHub Action"
-        git add Reports/ || true
-        git diff --staged --quiet || git commit -m "Add performance report [skip ci]" || true
-        git push || true
-        
-    - name: Upload Lighthouse reports (Artifact)
-      uses: actions/upload-artifact@v4
-      if: always()
-      with:
-        name: lighthouse-reports
-        path: |
-          lighthouse-report.html
-          lighthouse-report.json
-          performance-summary.txt
-        retention-days: 30
-        
-    - name: Performance Metrics Summary
-      run: |
-        echo "📊 Performance monitoring complete"
-        echo "Reports saved to Reports/performance/ folder in repository"
-
-  summary:
-    name: Quality Check Summary
-    runs-on: ubuntu-latest
-    needs: [html-validation, link-checking, performance-monitoring]
-    if: always()
-    
-    steps:
-    - name: Generate Summary
-      run: |
-        echo "## ✅ Quality Checks Complete" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "### Completed Checks:" >> $GITHUB_STEP_SUMMARY
-        echo "- ✅ HTML Validation" >> $GITHUB_STEP_SUMMARY
-        echo "- ✅ Link Checking" >> $GITHUB_STEP_SUMMARY
-        echo "- ✅ Performance Monitoring" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "View the individual job logs for detailed results." >> $GITHUB_STEP_SUMMARY
-        
-    - name: Send Email Summary (on failure)
-      if: failure()
-      uses: dawidd6/action-send-mail@v3
-      with:
-        server_address: ${{ secrets.SMTP_SERVER }}
-        server_port: ${{ secrets.SMTP_PORT }}
-        username: ${{ secrets.SMTP_USERNAME }}
-        password: ${{ secrets.SMTP_PASSWORD }}
-        subject: "⚠️ Portfolio Quality Checks Failed"
-        to: david@abiodun.co.uk
-        from: Portfolio Monitor <david@abiodun.co.uk>
-        body: |
-          Hi David,
-          
-          Quality checks have failed on your Portfolio repository.
-          
-          Please check the workflow run for details:
-          https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
-
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Audit the homepage
+        shell: bash
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || :' EXIT
+          url=http://127.0.0.1:8000/index.html
+          curl --retry 5 --retry-connrefused --fail --silent --show-error "$url" -o /dev/null
+          npx --yes lighthouse@13.9.1 "$url" --chrome-flags="--headless" \
+            --output=json --output=html --output-path="$RUNNER_TEMP/homepage" \
+            > "$RUNNER_TEMP/lighthouse.log" 2>&1
+          test -s "$RUNNER_TEMP/homepage.report.json"
+          test -s "$RUNNER_TEMP/homepage.report.html"
+      - name: Save performance diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse
+          path: |
+            ${{ runner.temp }}/homepage.report.*
+            ${{ runner.temp }}/lighthouse.log
+            ${{ runner.temp }}/server.log
+          retention-days: 7
+          if-no-files-found: error
