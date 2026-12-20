@@ -355,21 +355,61 @@
             }
         }
 
+
+        .sidebar, .content, .contact-info { min-width: 0; overflow-wrap: anywhere; }
+        .sidebar { padding-inline: clamp(20px, 3vw, 40px); }
+        .contact-info { max-width: 100%; }
+        .contact-icon { flex: none; }
+        .downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .downloads a { padding: 10px 14px; background: white; border-radius: 7px; color: #24394c; font-weight: 600; text-decoration: none; }
+        .downloads a:hover, .downloads a:focus-visible { text-decoration: underline; }
+        .side-details { width: 100%; text-align: left; font-size: 14px; line-height: 1.55; }
+        .side-details h2 { font: 600 16px Montserrat, sans-serif; margin: 32px 0 14px; padding-bottom: 9px; border-bottom: 1px solid #8295a6; }
+        .side-details p, .side-details a { color: #edf3fa; display: block; margin: 12px 0; }
+        .job-company, .job-duration, .graduation-year, .institution { color: #526478; }
+        .summary p + p, .research { margin-top: 14px; }
+        .research { color: #34495e; font-size: 15px; line-height: 1.6; }
+        .research a { color: inherit; }
+        .leaf-decoration { pointer-events: none; }
+        .back-btn { position: absolute; top: 8px; left: 12px; padding: 7px 12px; }
+        @media (max-width: 768px) {
+            body { padding-top: 50px; }
+            .sidebar { display: contents; }
+            .identity, .side-details { background: #2c3e50; color: white; padding: 28px 22px; }
+            .identity { text-align: center; }
+            .contact-info { width: fit-content; margin: auto; }
+            .side-details { order: 2; }
+            .side-details h2:first-child { margin-top: 0; }
+            .content { padding: 30px 22px; }
+            .name-info .title { margin-bottom: 22px; }
+        }
+        @page { size: A4; margin: 15mm; }
         @media print {
-            body {
-                background: white;
-                padding: 0;
+            body, .cv-container, .sidebar, .content, .identity, .side-details {
+                display: block; color: #182d40; background: white; padding: 0; width: auto;
+                min-height: 0; max-width: none; overflow: visible; box-shadow: none;
             }
-
-            .cv-container {
-                box-shadow: none;
-                max-width: none;
-                width: 100%;
-            }
-
-            .back-btn {
-                display: none;
-            }
+            .cv-container { display: flex; flex-direction: column; }
+            .sidebar { display: contents; }
+            .side-details { order: 2; }
+            .leaf-decoration, .back-btn, .downloads, .profile-image, .contact-icon, .related { display: none; }
+            .name-info h1, .name-info .title, .contact-item a, .side-details p { color: #182d40; }
+            .name-info h1 { font-size: 19pt; }
+            .contact-info { width: auto; }
+            .contact-item { display: inline-block; margin: 0 4pt 6pt; font-size: 9pt; }
+            .section, .summary, .experience-item, .job-header, .name-info .title { margin: 0 0 8pt; padding: 0; }
+            .section-title, .side-details h2 { font-size: 12pt; margin: 8pt 0; padding-bottom: 3pt; }
+            .job-achievements { margin-top: 4pt; }
+            .summary p, .job-achievements li, .side-details p, .research { font-size: 10pt; line-height: 1.24; margin: 2pt 0; }
+            .job-title { font-size: 11pt; }
+            .job-company, .job-duration, .job-title { margin-bottom: 1pt; }
+            .job-company, .job-duration { font-size: 10pt; }
+            .name-info h1 { margin-bottom: 3pt; }
+            .side-details p { display: inline; }
+            .side-details p + p::before { content: " / "; }
+            .side-details { font-size: 10pt; line-height: 1.3; }
+            h2, .job-header { break-after: avoid; }
+            li, .job-header, .education-item, p { break-inside: avoid; }
         }
     </style>
 </head>
@@ -380,113 +420,92 @@
     <div class="cv-container">
         <!-- Sidebar -->
         <div class="sidebar">
+          <div class="identity">
             <img src="assets/050324-3.578-2.jpg" alt="David Mobolaji Abiodun MSc" class="profile-image">
 
             <div class="name-info">
                 <h1>David Mobolaji Abiodun&nbsp;<span style="font-size: 0.75em; text-transform: none;">MSc</span></h1>
-                <div class="title">Enterprise Technology | Cloud Governance | Cybersecurity | Operational Resilience</div>
+                <div class="title">Enterprise Technology Leader</div>
             </div>
 
             <div class="contact-info">
                 <div class="contact-item">
-                    <div class="contact-icon">📞</div>
-                    <span>(+44) 7932 732435</span>
+                    <div class="contact-icon" aria-hidden="true">📞</div>
+                    <a href="tel:+447932732435">(+44) 7932 732435</a>
                 </div>
                 <div class="contact-item">
-                    <div class="contact-icon">✉</div>
-                    <span>david@abiodun.co.uk</span>
+                    <div class="contact-icon" aria-hidden="true">✉</div>
+                    <a href="mailto:david@abiodun.co.uk">david@abiodun.co.uk</a>
                 </div>
                 <div class="contact-item">
-                    <div class="contact-icon">💼</div>
-                    <span><a href="https://www.linkedin.com/in/david-abiodun-msc-17912a21/" target="_blank">LinkedIn Profile</a></span>
+                    <div class="contact-icon" aria-hidden="true">💼</div>
+                    <span><a href="https://www.linkedin.com/in/david-abiodun-msc-17912a21/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></span>
                 </div>
                 <div class="contact-item">
-                    <div class="contact-icon">📍</div>
+                    <div class="contact-icon" aria-hidden="true">📍</div>
                     <span>Edmonton, UK N9 7JA</span>
                 </div>
                 <div class="contact-item">
-                    <div class="contact-icon">🚗</div>
-                    <span>Full UK Driver's License</span>
+                    <div class="contact-icon" aria-hidden="true">🚗</div>
+                    <span>Full UK driving licence</span>
                 </div>
             </div>
-        </div>
-
+        <nav class="downloads" aria-label="Download CV">
+                <a href="David_Abiodun_CV.pdf" download>PDF CV</a>
+                <a href="David_Abiodun_CV.docx" download>Word CV</a>
+            </nav>
+          </div>
+          <div class="side-details">
+<h2>Core competencies</h2>
+<p>Technology strategy and investment planning</p>
+<p>International team leadership and resource allocation</p>
+<p>Budget management, procurement and supplier risk</p>
+<p>Cybersecurity, regulatory compliance and operational resilience</p>
+<p>Service transformation, automation and AI governance</p>
+<h2>Certifications</h2>
+<p>Microsoft Certified: Cybersecurity Architect Expert (SC-100) · 2026</p>
+<p>Microsoft Certified: Identity and Access Administrator Associate (SC-300) · 2026</p>
+<p>Microsoft Certified: Information Protection and Compliance Administrator Associate (SC-400) · 2024</p>
+<p>ITIL® 4 Foundation · 2024</p>
+<p>Microsoft Certified: Azure Fundamentals (AZ-900) · 2024</p>
+<p>Microsoft Certified: Microsoft 365 Fundamentals (MS-900) · 2024</p>
+<h2>Technical skills</h2>
+<p>Microsoft Azure, Microsoft 365 and Entra ID</p>
+<p>Intune, Defender for Endpoint and Microsoft Purview</p>
+<p>VMware, Citrix, PowerShell and Python</p>
+<nav class="related" aria-label="Supporting evidence">
+<h2>Portfolio</h2>
+<a href="WorkProjects.html">Professional projects</a>
+<a href="continuous-development.html">Development and memberships</a>
+<a href="university-of-essex.html">Academic portfolio</a>
+</nav></div></div>
         <!-- Main Content -->
-        <div class="content">
+        <main class="content">
             <!-- Leaf decoration -->
-            <svg class="leaf-decoration" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <svg aria-hidden="true" class="leaf-decoration" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <path d="M50 10 C20 20, 10 50, 50 90 C90 50, 80 20, 50 10 Z" fill="#27ae60" opacity="0.6"/>
                 <path d="M50 10 L50 90" stroke="#2c3e50" stroke-width="2" opacity="0.8"/>
                 <path d="M30 35 Q50 40, 50 90" stroke="#2c3e50" stroke-width="1" opacity="0.6" fill="none"/>
                 <path d="M70 35 Q50 40, 50 90" stroke="#2c3e50" stroke-width="1" opacity="0.6" fill="none"/>
             </svg>
 
-            <!-- Experience Section -->
-            <div class="section">
-                <h2 class="section-title">Employment History</h2>
-
-                    <div class="experience-item">
-                        <div class="job-header">
-                            <div class="job-title">Enterprise Technology Manager</div>
-                            <div class="job-company">MillTechFX</div>
-                            <div class="job-duration">July 2024 - Present</div>
-                        </div>
-                        <ul class="job-achievements">
-                            <li>Defined and executed enterprise technology strategy aligned with business growth, regulatory compliance, operational resilience, and cyber risk management.</li>
-                            <li>Increased enterprise SLA performance from 83% to 99% through service redesign, automation, and governance-led operational improvements.</li>
-                            <li>Led enterprise-wide technology transformation across Microsoft 365, Entra ID, Intune, collaboration platforms, endpoint management, and cloud services.</li>
-                            <li>Strengthened enterprise security governance in partnership with the CISO, aligning technology controls with ISO 27001, GDPR, and SOC 2 requirements.</li>
-                            <li>Governed hybrid cloud and enterprise platforms, ensuring secure, resilient, scalable, and highly available technology services.</li>
-                            <li>Reduced cloud expenditure by 35% through rightsizing, reserved instances, licence optimisation, and vendor rationalisation.</li>
-                            <li>Successfully transitioned enterprise technology services from an outsourced operating model to a high-performing internal capability focused on governance, resilience, and continual improvement.</li>
-                            <li>Directed strategic supplier relationships, procurement, and commercial negotiations, reducing operational risk while improving service quality and value.</li>
-                            <li>Provided governance for the controlled adoption of AI technologies, ensuring alignment with organisational security, compliance, and risk frameworks.</li>
-                            <li>Produced executive reporting and technology metrics supporting board-level investment decisions, risk management, and operational planning.</li>
-                        </ul>
-                    </div>
-
-                    <div class="experience-item">
-                        <div class="job-header">
-                            <div class="job-title">UK IT Manager</div>
-                            <div class="job-company">BOS Wealth Management Europe, City of London</div>
-                            <div class="job-duration">Oct 2019 - June 2024</div>
-                        </div>
-                        <ul class="job-achievements">
-                            <li>Delivered a comprehensive digital transformation programme, designing and deploying a hybrid on-premises infrastructure for sensitive data with redundancy and failover integration to the Luxembourg office, ensuring business continuity, data sovereignty, and compliance with FCA, CSSF, MAS, and GDPR frameworks.</li>
-                            <li>Implemented enterprise-grade compliance controls through Microsoft Purview, strengthening data governance, retention, and audit readiness in line with FCA, CSSF, MAS, and GDPR regulatory requirements.</li>
-                            <li>Managed vendor relationships and procurement for critical IT services, ensuring cost efficiency, service quality, and compliance with outsourcing guidelines.</li>
-                            <li>Partnered with auditors and compliance teams to design and implement enterprise-grade controls using Microsoft Purview, aligning data governance and retention practices with FCA, CSSF, MAS, GDPR, and ISO 27001 frameworks to ensure audit readiness and operational resilience.</li>
-                            <li>Introduced layered security measures, including door access control, CCTV surveillance, endpoint protection, and full-disk encryption to safeguard client and corporate data.</li>
-                            <li>Directed IT operations and infrastructure strategy for the London branch, ensuring alignment with global head office standards and regulatory frameworks.</li>
-                        </ul>
-                    </div>
-
-                    <div class="experience-item">
-                        <div class="job-header">
-                            <div class="job-title">Infrastructure Analyst</div>
-                            <div class="job-company">JA Kemp LLP, City of London</div>
-                            <div class="job-duration">Aug 2016 - Sept 2019</div>
-                        </div>
-                        <ul class="job-achievements">
-                            <li>Reviewed and optimised VMWare infrastructure.</li>
-                            <li>Created and maintained Citrix 7.15 XenDesktop and XenApp environments.</li>
-                            <li>Managed firm's security suite and improved business continuity solutions.</li>
-                            <li>Collaborated on opening new offices in Paris and Cambridge.</li>
-                        </ul>
-                    </div>
-                </div>
-
-            <div class="section">
-                <h2 class="section-title">Education</h2>
-                <div class="education-item">
-                    <div class="degree">MSc Enterprise IT Management with Distinction</div>
-                    <div class="institution">University of Essex</div>
-                    <div class="graduation-year">April 2024 &ndash; August 2026</div>
-                </div>
-            </div>
-
-            </div>
-        </div>
+<section class="section"><h2 class="section-title">Executive profile</h2>
+<div class="summary"><p>I have led technology operations across financial services, wealth management and international legal services. In more than two decades of technology work, I have helped organisations bring technology services in-house, expand internationally and strengthen operational resilience. My responsibilities have included technology budgets, supplier negotiations and investment planning in regulated environments.</p><p>I managed a 48-person, follow-the-sun IT service desk through team leads and supervisors, with accountability for service performance, escalations and change management. I work with security, compliance and business leaders to translate regulatory expectations into practical controls and give executives the evidence to make investment decisions.</p></div></section>
+<section class="section"><h2 class="section-title">Employment history</h2>
+<article class="experience-item"><div class="job-header"><h3 class="job-title">Enterprise Technology Manager</h3><div class="job-company">MillTechFX</div><div class="job-duration">July 2024 – Present</div></div>
+<ul class="job-achievements"><li>Defined enterprise technology strategy and led the move from outsourced support to an internal team covering first- through third-line services. Service redesign and automation helped raise SLA attainment from 83% to 99%.</li><li>Reduced recurring cloud costs by approximately 35% by resizing Azure resources and reserving capacity to match demand.</li><li>Automated onboarding, changes to access and account removal in Microsoft Entra ID, reducing the administrative effort for selected tasks by approximately 40%.</li><li>Raised Microsoft Secure Score from 53% to 77% through identity protection, application consent controls and a staged Microsoft Defender for Endpoint rollout.</li><li>Worked with the CISO on ISO 27001, GDPR and SOC 2 controls. Provided governance for AI adoption, including usage, expenditure and data protection.</li><li>Led technology planning for expansion in New York and London, coordinating suppliers, connectivity, workplace technology and operational handover.</li><li>Negotiated with strategic suppliers and produced executive reports to support board decisions on investment, operational planning and risk.</li></ul></article>
+<article class="experience-item"><div class="job-header"><h3 class="job-title">UK IT Manager</h3><div class="job-company">BOS Wealth Management Europe, City of London</div><div class="job-duration">October 2019 – June 2024</div></div>
+<ul class="job-achievements"><li>Directed London IT operations, managed technology budgets and reported on performance. Coordinated projects with colleagues in Singapore and Luxembourg.</li><li>Designed and deployed hybrid infrastructure with failover from London to Luxembourg to support business continuity and data sovereignty.</li><li>Designed and managed a follow-the-sun support model across locations, establishing handovers to extend service coverage.</li><li>Worked with auditors and compliance teams on Microsoft Purview controls for data retention and protection, addressing GDPR and the regulatory expectations of the FCA, MAS and CSSF.</li><li>Reviewed supplier contracts and third-party support arrangements, tested disaster recovery and helped staff move to remote working during the pandemic.</li></ul></article>
+<article class="experience-item"><div class="job-header"><h3 class="job-title">Infrastructure Analyst</h3><div class="job-company">JA Kemp LLP, City of London</div><div class="job-duration">August 2016 – September 2019</div></div>
+<ul class="job-achievements"><li>Modernised VMware infrastructure and maintained Citrix XenDesktop and XenApp services for an international intellectual property practice.</li><li>Improved business continuity, endpoint encryption and email protection. Supported technology delivery for office moves and expansion.</li></ul></article>
+<article class="experience-item"><div class="job-header"><h3 class="job-title">Network &amp; Desktop Analyst</h3><div class="job-company">Covington &amp; Burling LLP, City of London</div><div class="job-duration">December 2013 – August 2016</div></div>
+<ul class="job-achievements"><li>Oversaw a £300,000 conference room upgrade and configured video conferencing for internal and external meetings.</li><li>Supported servers, networks and mobile devices, provided cover for the Belgium office and responded to critical incidents on call.</li></ul></article>
+</section>
+<section class="section"><h2 class="section-title">Earlier career</h2>
+<ul class="job-achievements"><li>Lead Systems Administrator — Tollon Limited</li><li>Internet/Network Operations Engineer — Colt Telecommunications</li><li>Network Operations Team Leader — Primus</li><li>1st Level Team Leader and Network Operations Engineer — PSINet UK Ltd.</li><li>Systems Support Officer — Lord Chancellor’s Department</li></ul></section>
+<section class="section"><h2 class="section-title">Education and research</h2>
+<div class="education-item"><div class="degree">MSc Enterprise IT Management with Distinction</div><div class="institution">University of Essex</div><div class="graduation-year">April 2024 – August 2026</div><p class="research">As a member of the inaugural cohort, I served as Computing Student Representative. For my research, I developed the Automated Multi-Cloud Compliance Assurance Framework (<a href="https://dma-1970.github.io/AMCAF/index.html" target="_blank" rel="noopener noreferrer">AMCAF</a>), a Python prototype for a 20-control model tested across AWS, Microsoft Azure and Google Cloud.</p></div></section>
+</main>
     </div>
 </body>
 </html>

@@ -1,100 +1,91 @@
-## Profile
-Dynamic and results-driven professional with hands-on experience in information protection and compliance in the finance industry. Leveraging recent Microsoft certification, adept at implementing robust security measures and ensuring regulatory compliance in alignment with industry standards. Proven track record in overseeing all aspects of IT infrastructure, staff management, and project execution, with a keen eye for optimising efficiency and driving continuous improvement initiatives. Skilled in managing server farms, network infrastructure, and desktop support, with expertise in hardware and software configurations and maintenance. Recognised for providing exceptional user support and fostering collaboration across teams.
+# David Mobolaji Abiodun MSc
 
-## Contact Information
-**Address:** Edmonton, UK N9 7JA  
-**Email:** david@abiodun.co.uk  
-**Phone:** (+44) 7932 732435  
-**Driving license:** Full UK Driver’s License  
-**LinkedIn:** [LinkedIn Profile](https://www.linkedin.com/in/david-abiodun-msc-17912a21/)
+**Enterprise Technology Leader**
 
-## Employment History
-### Enterprise Technology Manager at MillTechFX
-**July 2024 - Present**
+Edmonton, UK N9 7JA · Full UK driving licence<br>
+(+44) 7932 732435 · david@abiodun.co.uk · [LinkedIn](https://www.linkedin.com/in/david-abiodun-msc-17912a21/) · [Portfolio](https://dma-1970.github.io/Portfolio/)
 
-### UK IT Manager at BOS Wealth Management Europe, City of London
-**Oct 2019 - June 2024**  
-Administered IT compliance, implementing risk and compliance controls via Microsoft Purview compliance portal to ensure adherence to local regulatory requirements. Identified vulnerabilities, recommended strategic solutions, and proposed system upgrades, enhancing overall security and efficiency. Managed financial budgets and performance reports, whilst optimising technology environments for cost efficiency. Engaged in office relocation project and delinking process, driving smooth transitions and operational continuity. Spearheaded IT operations, managing staff and infrastructure for the London Branch, improving efficiency and performance. Collaborated with internal and external auditors to rectify audit findings and evaluate risk awareness in alignment with management's risk appetite.
+## Executive profile
 
-- Developed, executed, and assessed IT projects aligned with organisational objectives, fostering collaboration between London branch and parent company in Singapore and other international branches.
-- Served as Local Information Security Officer, identifying and mitigating cybersecurity risks, and collaborating with global security team and CISO.
-- Ensured alignment with UK and Singapore regulations (ongoing), facilitating internal audits and collaborating with external auditors and Luxembourg IT Manager to meet regulatory requirements.
-- Reviewed contracts with suppliers, ensured 3rd party support, and tested Business Continuity/Disaster Recovery solutions for optimal readiness.
-- Implemented security measures, such as separate door access systems, CCTV, and alarms to meet regulatory standards.
-- Successfully delivered IT solutions during challenging circumstances, such as COVID-19 pandemic, including remote work setups and laptop rollouts.
-- Executed Follow-Me printing solutions and office Wi-Fi networks, adhering to regulatory requirements for network segregation.
-- Managed negotiations and upgrades for the company's mobile phone solutions, enhancing cost-effectiveness and functionality.
+I have led technology operations across financial services, wealth management and international legal services. In more than two decades of technology work, I have helped organisations bring technology services in-house, expand internationally and strengthen operational resilience. My responsibilities have included technology budgets, supplier negotiations and investment planning in regulated environments.
 
-### Infrastructure Analyst at JA Kemp LLP, City of London
-**Aug 2016 - Sept 2019**  
-Conducted continual reviews of VMWare infrastructure across all sites to ensure alignment with firm's current and future requirements. Created and maintained Citrix 7.15 XenDesktop and XenApp environments, optimising performance and user experience. Implemented improved Business Continuity solution, enhancing resilience and minimising downtime. Steered firm's Security Suite, utilising Sophos Endpoint for Anti-Virus and Sophos Safeguard for device encryption. Assisted in administration and maintenance of iManage Document Management System, ensuring efficient document handling. Reviewed Mobile Working technologies to optimise remote work capabilities, whilst maintaining security standards.
+I managed a 48-person, follow-the-sun IT service desk through team leads and supervisors, with accountability for service performance, escalations and change management. I work with security, compliance and business leaders to translate regulatory expectations into practical controls and give executives the evidence to make investment decisions.
 
-- Successfully executed wireless installations, including Wi-Fi site design, configuration, and ongoing monitoring.
-- Planned, tested, and installed Mimecast Email Protection, enhancing email security and resilience.
-- Conducted security review, implementing Sophos Anti-virus and encryption solutions for Endpoints\ mobile devices.
-- Upgraded ESXi hosts to improve virtualisation performance and capabilities.
-- Managed upgrade of telephone system from Splicecom to Cisco CUCM, enhancing communication capabilities.
-- Conducted best practices reviews for Windows Servers, PCs, and SQL servers, optimising system performance and security.
-- Collaborated on opening of New Paris office and assisted with office relocation in Cambridge office.
-- Upgraded Backup Exec from version 14 to Version 20 and conducted Flex System Upgrade for improved infrastructure performance.
+## Employment history
 
-### Network & Desktop Analyst at Covington & Burling LLP, City of London
-**Dec 2013 - Aug 2016**  
-Managed help calls promptly, diagnosing and resolving desktop hardware and software issues reported by end-users in a timely manner. Maintained network and desktop hardware and software, either directly or through equipment manufacturer warranty, ensuring optimal functionality. Maintained departmental records in accordance with policies and procedures, including asset management. Conducted daily system backup checks by using Symantec NetBackup, investigating errors and ensuring missed backups were manually activated. Configured and installed network servers and performed SAN maintenance by using NetApp (HP Storage). Completed miscellaneous technical support tasks and special projects as assigned by Information Technology Services Management.
+### Enterprise Technology Manager | MillTechFX
 
-- Configured and deployed hardware and software, including laptop and desktop configurations by using SCCM, and performed printer maintenance and configuration.
-- Managed network device configurations, including Cisco switches, wireless access points (WAP), and network security devices.
-- Oversaw MDM management by using Airwatch and Blackberry servers, including BES user administration, ensuring secure and efficient device management.
-- Set up internal and external video conferencing by using CUCM, overseeing £300K upgrade of conference rooms.
-- Conducted physical and virtual server maintenance for Windows Server 2008/2012 by using VMWare vSphere.
-- Assisted in troubleshooting, managing, and maintaining network operations, including Exchange 2007, Active Directory, Citrix Remote Access, iManage, VPN, DNS, WINS, DHCP, and RAS.
-- Delivered support for Cisco Unity Voicemail System, resolving issues and performing telephone/voicemail system administration, including system moves, additions, changes, and cabling, using CUCM.
-- Provided assistance for Belgium office during staff shortages and was on-call for mission-critical situations.
+July 2024 – Present
 
-## Additional Experience
-- **Lead Systems Administrator**, Tollon Limited, Fully Remote
-- **Internet/Network Operations Engineer (24 Hour Shift)**, Colt Telecommunications, Acton London
-- **Network Operations Team Leader**, Primus, Canary Wharf, London
-- **1st Level Team Leader (Network Operations)/1st Level Network Operations Engineer**, PSINet UK Ltd., Docklands, London
-- **Systems Support Officer**, Lord Chancellor's Department, Holborn, London
+- Defined enterprise technology strategy and led the move from outsourced support to an internal team covering first- through third-line services. Service redesign and automation helped raise SLA attainment from 83% to 99%.
+- Reduced recurring cloud costs by approximately 35% by resizing Azure resources and reserving capacity to match demand.
+- Automated onboarding, changes to access and account removal in Microsoft Entra ID, reducing the administrative effort for selected tasks by approximately 40%.
+- Raised Microsoft Secure Score from 53% to 77% through identity protection, application consent controls and a staged Microsoft Defender for Endpoint rollout.
+- Worked with the CISO on ISO 27001, GDPR and SOC 2 controls. Provided governance for AI adoption, including usage, expenditure and data protection.
+- Led technology planning for expansion in New York and London, coordinating suppliers, connectivity, workplace technology and operational handover.
+- Negotiated with strategic suppliers and produced executive reports to support board decisions on investment, operational planning and risk.
 
-## Education
+### UK IT Manager | BOS Wealth Management Europe, City of London
+
+October 2019 – June 2024
+
+- Directed London IT operations, managed technology budgets and reported on performance. Coordinated projects with colleagues in Singapore and Luxembourg.
+- Designed and deployed hybrid infrastructure with failover from London to Luxembourg to support business continuity and data sovereignty.
+- Designed and managed a follow-the-sun support model across locations, establishing handovers to extend service coverage.
+- Worked with auditors and compliance teams on Microsoft Purview controls for data retention and protection, addressing GDPR and the regulatory expectations of the FCA, MAS and CSSF.
+- Reviewed supplier contracts and third-party support arrangements, tested disaster recovery and helped staff move to remote working during the pandemic.
+
+### Infrastructure Analyst | JA Kemp LLP, City of London
+
+August 2016 – September 2019
+
+- Modernised VMware infrastructure and maintained Citrix XenDesktop and XenApp services for an international intellectual property practice.
+- Improved business continuity, endpoint encryption and email protection. Supported technology delivery for office moves and expansion.
+
+### Network & Desktop Analyst | Covington & Burling LLP, City of London
+
+December 2013 – August 2016
+
+- Oversaw a £300,000 conference room upgrade and configured video conferencing for internal and external meetings.
+- Supported servers, networks and mobile devices, provided cover for the Belgium office and responded to critical incidents on call.
+
+## Earlier career
+
+- Lead Systems Administrator — Tollon Limited
+- Internet/Network Operations Engineer — Colt Telecommunications
+- Network Operations Team Leader — Primus
+- 1st Level Team Leader and Network Operations Engineer — PSINet UK Ltd.
+- Systems Support Officer — Lord Chancellor’s Department
+
+## Education and research
+
 **MSc Enterprise IT Management with Distinction**<br>
 University of Essex<br>
 April 2024 – August 2026
 
+As a member of the inaugural cohort, I served as Computing Student Representative. For my research, I developed the Automated Multi-Cloud Compliance Assurance Framework (AMCAF), a Python prototype for a 20-control model tested across AWS, Microsoft Azure and Google Cloud.
+
+## Core competencies
+
+- Technology strategy and investment planning
+- International team leadership and resource allocation
+- Budget management, procurement and supplier risk
+- Cybersecurity, regulatory compliance and operational resilience
+- Service transformation, automation and AI governance
+
 ## Certifications
-- Microsoft Information Protection & Compliance Administrator Associate
-- Microsoft 365 Fundamentals
-- Microsoft Certified: Azure Fundamentals
-- ITIL 4 Foundation Certificate in IT Service Management
-- The Chartered Institute for Securities & Investment Affiliate
 
-## Skills
-- Information Protection
-- Team Leadership & Collaboration
-- Disaster Recovery
-- Business Continuity
-- Network Performance Optimisation
-- Strategic IT Planning
-- Cybersecurity Risk Management
-- Infrastructure Management
-- System Administration
-- IT Security & Compliance
-- IT Project Management
-- Risk Management & Mitigation
-- Vendor Management
-- Communication & Negotiation
+- Microsoft Certified: Cybersecurity Architect Expert (SC-100) · 2026
+- Microsoft Certified: Identity and Access Administrator Associate (SC-300) · 2026
+- Microsoft Certified: Information Protection and Compliance Administrator Associate (SC-400) · 2024
+- ITIL® 4 Foundation · 2024
+- Microsoft Certified: Azure Fundamentals (AZ-900) · 2024
+- Microsoft Certified: Microsoft 365 Fundamentals (MS-900) · 2024
 
-## Technical Proficiencies
-- **Platforms:** Azure, Intune, Defender, Cyber Security, Endpoint manager, Entra, Teams, M365, O365
-- **Operating Systems:** Windows Server 2008/2012/2016/2019, Windows 10/11
-- **Administration:** Active Directory Administration, SCCM, WSUS, VMware 7, ESXi, Avaya phone systems, Nice NTR
-- **Virtualization:** Citrix Studio, Citrix Director, Remote access, VMware vSphere
-- **Backup Solutions:** Symantec Backup Exec, Veeam Backup
-- **Email Systems:** Exchange 2007/2010/2013, Office 365, PowerShell
-- **Network Management:** Cisco switches, wireless access points, network security devices
-- **Other:** SCCM, WSUS, network troubleshooting
+## Technical skills
 
-### DMA-1970/Portfolio
-This is my GitHub portfolio.
+- Microsoft Azure, Microsoft 365 and Entra ID
+- Intune, Defender for Endpoint and Microsoft Purview
+- VMware, Citrix, PowerShell and Python
+
+[Professional development and memberships](https://dma-1970.github.io/Portfolio/continuous-development.html)
