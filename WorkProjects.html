@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Selected enterprise technology projects delivered or led by David Mobolaji Abiodun MSc across global banking, professional services, infrastructure, cyber security, workplace delivery and AI governance.">
-  <title>Professional Projects | David Mobolaji Abiodun MSc</title>
+  <title>Executive Case Studies | David Mobolaji Abiodun MSc</title>
     <meta name="author" content="David Mobolaji Abiodun MSc">
-    <meta property="og:title" content="Professional Projects | David Mobolaji Abiodun MSc">
-    <meta name="twitter:title" content="Professional Projects | David Mobolaji Abiodun MSc">
+    <meta property="og:title" content="Executive Case Studies | David Mobolaji Abiodun MSc">
+    <meta name="twitter:title" content="Executive Case Studies | David Mobolaji Abiodun MSc">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
@@ -289,11 +289,6 @@
       gap: 0.85rem;
     }
 
-    .employer-block + .employer-block { margin-top: 1.8rem; }
-    .employer-heading { margin-bottom: 0.9rem; }
-    .employer-heading h3 { margin-bottom: 0.3rem; font-size: 1.3rem; }
-    .employer-heading p { max-width: 760px; margin: 0; color: var(--muted); line-height: 1.6; }
-
     .project {
       position: relative;
       overflow: hidden;
@@ -312,7 +307,7 @@
     }
 
     .project[data-state="active"]::before { background: var(--orange); }
-    .project[hidden] { display: none; }
+    [data-group][hidden], .project[hidden] { display: none; }
 
     .project-top { display: flex; align-items: start; justify-content: space-between; gap: 0.7rem; }
     .project h3 { margin-bottom: 0.55rem; font-size: 1.05rem; }
@@ -335,10 +330,6 @@
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
     .tag { padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: 0.73rem; }
 
-    .additional-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
-    .additional-item { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); background: rgba(255, 255, 255, 0.035); }
-    .additional-item strong { display: block; margin-bottom: 0.2rem; color: var(--text); }
-
     .closing {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -353,10 +344,24 @@
 
     footer { padding: 2rem 0 0; color: var(--muted); font-size: 0.82rem; text-align: center; }
 
+    .shell { overflow-wrap: anywhere; }
+    .metric span, .metric b { display: block; margin-top: 0.35rem; }
+    .lead + .lead { margin-top: 0.85rem; }
+    .intro .lead { max-width: 90ch; font-size: 1rem; }
+    .project-top { flex-direction: column-reverse; }
+    .project-top h3 { line-height: 1.35; }
+    .status, .button, .filter { max-width: 100%; white-space: normal; }
+    .project ul { padding-left: 1.2rem; line-height: 1.6; font-size: 0.91rem; color: var(--muted); }
+    .project:only-child, .project.featured { grid-column: 1 / -1; }
+    .featured ul { columns: 2; column-gap: 2rem; }
+    .featured li { break-inside: avoid; }
+    .closing .hero-actions { flex-direction: column; margin: 0; }
+    .results { color: var(--muted); font-size: 0.9rem; }
+    .filter:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     @media (max-width: 900px) {
+      .featured ul { columns: 1; }
       .hero, .projects, .closing { grid-template-columns: 1fr; }
       .metrics { grid-template-columns: repeat(2, 1fr); }
-      .additional-grid { grid-template-columns: repeat(2, 1fr); }
       .section-heading { align-items: start; flex-direction: column; }
     }
 
@@ -365,7 +370,7 @@
       .nav { position: static; align-items: flex-start; flex-direction: column; }
       .metrics, .additional-grid { grid-template-columns: 1fr; }
       .hero-copy, .scope-card, .section { border-radius: 16px; }
-      h1 { font-size: 2.45rem; }
+      h1 { font-size: clamp(1.75rem, 8vw, 2.45rem); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -373,6 +378,50 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
       .post-nominal { font-size: 0.75em; text-transform: none; }
+    summary { cursor:pointer; list-style:none; position:relative; padding-right:2rem; }
+    summary::-webkit-details-marker { display:none; }
+    summary:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+    summary::after { content:"+"; position:absolute; top:0; right:0; color:var(--accent); font-size:1.5rem; }
+    details[open] summary::after { content:"−"; }
+    summary .status { display:table; margin-bottom:0.7rem; }
+    summary h3 { line-height:1.35; }
+    .preview { display:block; font:400 0.92rem/1.55 Inter,sans-serif; color:var(--muted); margin-top:0.45rem; }
+    details[open] .preview { display:none; }
+    .projects { align-items:start; }
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm 14mm;
+      @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Arial, sans-serif; color: #284563; }
+    }
+    @media print {
+      * { background:white !important; color:#172d40 !important; box-shadow:none !important; backdrop-filter:none !important; text-shadow:none !important; }
+      body::before, body::after, .project::before, summary::after, .skip-link, .nav, .filters, .results, .hero-actions, .scope-card, .tags, .preview, footer { display:none !important; }
+      body, .shell, .hero, .glass, .projects, .project, .project-top, .closing, [data-group][hidden], .project[hidden] {
+        display:block; width:auto; max-width:none; min-height:0; overflow:visible; margin:0; padding:0; border:0; border-radius:0;
+      }
+      .hero-copy::before { content:"David Mobolaji Abiodun MSc"; font-size:12pt; font-weight:700; }
+      .eyebrow { margin:3pt 0; font-size:9pt; }
+      h1, h1 span { font-size:19pt; -webkit-text-fill-color:#172d40; margin:0; }
+      h2, .closing h2 { font-size:14pt; margin:9pt 0 4pt; break-after:avoid; }
+      .project h3 { font-size:11pt; margin:0; line-height:1.25; }
+      .project, .project[hidden] { break-inside:avoid; padding:5pt 0; border-top:1px solid #aabac9; }
+      .project p, .project ul, .intro .lead, .closing p { font-size:9.5pt; line-height:1.24; max-width:none; margin:2pt 0 0; }
+      .featured ul { columns:2; }
+      section[data-group] .project { padding:9pt 0; }
+      .print-next { break-before:page; }
+      .print-contact { display:block; margin-top:6pt; font-size:10pt; }
+      .print-contact a { margin-right:12pt; }
+      section[data-group] .project p { line-height:1.35; }
+      .project-top { display:flex; flex-direction:row; }
+      .status, summary .status { float:right; margin-left:5pt; display:block; padding:0; font-size:8pt; margin:0 0 2pt; }
+      summary { padding:0; }
+      details::details-content { display:block; content-visibility:visible; }
+      .metrics { display:grid; grid-template-columns:repeat(4,1fr); margin:8pt 0; gap:6pt; }
+      .metric { font-size:9pt; }
+      .metric strong { font-size:16pt; }
+      .metric span { font-size:8.5pt; }
+      .closing { break-inside:avoid; }
+    }
   </style>
 </head>
 <body>
@@ -389,9 +438,8 @@
 
     <header class="hero">
       <div class="glass hero-copy">
-        <p class="eyebrow">Professional project portfolio</p>
-        <h1>Enterprise technology that delivers <span>business value</span></h1>
-        <p class="lead">Selected projects I delivered, led, designed or oversaw across global banking, professional services, service transformation, infrastructure, cyber security, operational resilience, workplace expansion and responsible AI.</p>
+        <p class="eyebrow">Enterprise Technology Leader</p>
+        <h1>Professional Projects and <span>Executive Case Studies</span></h1>
         <div class="hero-actions">
           <a class="button" href="#projects">View selected projects</a>
           <a class="button secondary" href="index.html">Return to portfolio</a>
@@ -407,276 +455,449 @@
           <li>Enterprise Technology operating model</li>
           <li>Regulated security and compliance controls</li>
           <li>Cross-border infrastructure and workplace delivery</li>
-          <li>AI governance and product partnership</li>
+          <li>AI governance and product development</li>
         </ul>
       </aside>
     </header>
 
     <section class="metrics" aria-label="Selected results">
-      <div class="glass metric"><strong>83% → 99%</strong><span>SLA performance</span></div>
-      <div class="glass metric"><strong>35%</strong><span>Approximate cloud cost reduction</span></div>
-      <div class="glass metric"><strong>40%</strong><span>Approximate administration effort saved</span></div>
-      <div class="glass metric"><strong>2</strong><span>Active workplace expansion programmes</span></div>
+      <div class="glass metric"><strong>99%</strong><b>SLA Attainment</b><span>Improved from 83%</span></div>
+      <div class="glass metric"><strong>35%</strong><b>Cloud Cost Reduction</b><span>Commercial optimisation</span></div>
+      <div class="glass metric"><strong>48</strong><b>Technology Professionals Led</b><span>International service operations</span></div>
+      <div class="glass metric"><strong>20+</strong><b>Years of Experience</b><span>Cross-sector technology delivery</span></div>
     </section>
-
     <main id="main">
+      <section class="glass section intro">
+        <h2>Enterprise Technology Leadership in Practice</h2>
+        <p class="lead">Throughout my career, I have led and contributed to technology transformation programmes across financial services, wealth management, international legal services and telecommunications, combining strategic leadership with practical delivery experience.</p>
+        <p class="lead">My work has encompassed establishing enterprise technology functions, leading international service operations, supporting international business expansion, managing technology investment and strengthening operational resilience within regulated environments.</p>
+        <p class="lead">My experience also extends to artificial intelligence governance, technology product development and applied academic research, bringing together commercial awareness, regulatory understanding and technological innovation.</p>
+        <p class="lead">These selected case studies demonstrate my approach to aligning technology with business strategy, developing organisational capability and delivering measurable commercial and operational outcomes.</p>
+      </section>
       <section class="glass section" id="projects">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Selected case studies</p>
-            <h2>Projects with enterprise impact</h2>
-            <p>Selected work across MillTech, Bank of Singapore and JA Kemp. Each card separates delivered outcomes from active work and reflects my actual role—delivery, leadership, design or oversight.</p>
-          </div>
-          <div class="filters" role="group" aria-label="Filter projects">
-            <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-            <button class="filter" type="button" data-filter="delivered" aria-pressed="false">Delivered</button>
-            <button class="filter" type="button" data-filter="active" aria-pressed="false">Active</button>
-          </div>
+        <h2>Executive case studies</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All Projects</button>
+          <button class="filter" type="button" data-filter="delivered" aria-pressed="false">Delivered</button>
+          <button class="filter" type="button" data-filter="ongoing" aria-pressed="false">Ongoing</button>
+          <button class="filter" type="button" data-filter="transformation" aria-pressed="false">Transformation</button>
+          <button class="filter" type="button" data-filter="international" aria-pressed="false">International</button>
+          <button class="filter" type="button" data-filter="governance" aria-pressed="false">Governance and Resilience</button>
+          <button class="filter" type="button" data-filter="commercial" aria-pressed="false">Commercial Leadership</button>
+          <button class="filter" type="button" data-filter="innovation" aria-pressed="false">AI and Innovation</button>
+          <button class="filter" type="button" data-filter="research" aria-pressed="false">Research</button>
         </div>
-
-        <div class="projects">
-          <article class="project" data-state="delivered">
-            <div class="project-top"><h3>In-house Enterprise Technology operating model</h3><span class="status">Operational</span></div>
-            <p><strong>My role:</strong> I designed and executed the strategic transition from an outsourced support model to an accountable internal Enterprise Technology capability, establishing clear ownership across service delivery, infrastructure, security and end-user technology.</p>
-            <p><strong>Impact:</strong> Established internal first- through third-line ownership, strengthened institutional knowledge and reduced reliance on outsourced support. The new operating model increased accountability and helped improve SLA performance from 83% to 99%.</p>
-            <div class="tags"><span class="tag">Operating model</span><span class="tag">People leadership</span><span class="tag">Service performance</span></div>
-          </article>
-
-          <article class="project" data-state="delivered">
-            <div class="project-top"><h3>Cloud cost optimisation</h3><span class="status">Operational</span></div>
-            <p><strong>My role:</strong> I led or directly oversaw Azure right-sizing and reserved-capacity decisions.</p>
-            <p><strong>Impact:</strong> Reduced recurring cloud cost by approximately 35% while retaining the capacity required by the business.</p>
-            <div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">FinOps</span><span class="tag">Commercial value</span></div>
-          </article>
-
-          <article class="project" data-state="delivered">
-            <div class="project-top"><h3>Joiner, mover and leaver automation</h3><span class="status">Operational</span></div>
-            <p><strong>My role:</strong> I designed, delivered and oversaw automation for onboarding, provisioning and access retirement.</p>
-            <p><strong>Impact:</strong> Reduced selected administrative effort by approximately 40% while improving consistency and access-removal control.</p>
-            <div class="tags"><span class="tag">Microsoft Entra ID</span><span class="tag">Automation</span><span class="tag">Identity lifecycle</span></div>
-          </article>
-
-          <article class="project" data-state="delivered">
-            <div class="project-top"><h3>Identity and endpoint security uplift</h3><span class="status">Controlled rollout</span></div>
-            <p><strong>My role:</strong> I delivered identity protection, MFA, password controls, application consent governance and a staged Microsoft Defender for Endpoint rollout.</p>
-            <p><strong>Impact:</strong> Raised Microsoft Secure Score from 53% to 77%—a 24 percentage-point improvement. I also configured smart lockout after 10 failed attempts for 60 seconds, validated Defender Antivirus, tamper protection and BitLocker, and removed seven stale device records. A four-role macOS pilot and Audit–Warn–Block deployment model strengthened endpoint protection while controlling rollout risk.</p>
-            <div class="tags"><span class="tag">Entra ID</span><span class="tag">Intune</span><span class="tag">Defender XDR</span><span class="tag">Secure Score 53% → 77%</span></div>
-          </article>
-
-          <article class="project" data-state="delivered">
-            <div class="project-top"><h3>Privileged access with Admin By Request</h3><span class="status">Completed</span></div>
-            <p><strong>My role:</strong> I led implementation and governance for time-limited, justified and auditable administrator elevation.</p>
-            <p><strong>Impact:</strong> Reduced standing privilege and improved accountability while removing avoidable friction for legitimate user tasks.</p>
-            <div class="tags"><span class="tag">Least privilege</span><span class="tag">Guardrails</span><span class="tag">User experience</span></div>
-          </article>
-
-          <article class="project" data-state="active">
-            <div class="project-top"><h3>New York office and SOC 2 readiness</h3><span class="status">In progress</span></div>
-            <p><strong>My role:</strong> I lead the cross-border technical strategy and secure technology delivery supporting MillTech's expansion into the US market. I am accountable for coordinating local suppliers, infrastructure and workplace technology, operational handover, and the alignment of established UK controls with US operational and assurance requirements.</p>
-            <p><strong>Expected value:</strong> Support international growth through a secure and consistent enterprise technology model, while strengthening SOC 2 readiness, operational resilience and evidence-based control assurance.</p>
-            <div class="tags"><span class="tag">International delivery</span><span class="tag">SOC 2</span><span class="tag">Business growth</span></div>
-          </article>
-
-          <article class="project" data-state="active">
-            <div class="project-top"><h3>17th-floor workplace expansion</h3><span class="status">In progress</span></div>
-            <p><strong>My role:</strong> I direct the enterprise technology architecture and delivery supporting the expansion of MillTech's London office. My remit includes supplier coordination, network and connectivity provision, end-user technology, audio-visual fit-out, meeting-room capability, security controls and operational readiness.</p>
-            <p><strong>Expected value:</strong> Enable business growth and increased workplace capacity without disrupting live operations, while maintaining a secure, scalable and consistent employee technology experience.</p>
-            <div class="tags"><span class="tag">Workplace technology</span><span class="tag">AV and collaboration</span><span class="tag">Supplier delivery</span></div>
-          </article>
-
-          <article class="project" data-state="active">
-            <div class="project-top"><h3>Enterprise AI governance</h3><span class="status">In progress</span></div>
-            <p><strong>My role:</strong> I lead the development of MillTech's enterprise AI governance approach, defining decision rights, responsible-use guardrails, risk assessment, security and data-protection requirements, usage visibility and cost oversight.</p>
-            <p><strong>Expected value:</strong> Enable the organisation to adopt AI safely and productively while controlling regulatory, security, data-leakage, operational and financial risks.</p>
-            <ul class="scope-list">
-              <li>AI usage and expenditure monitoring</li>
-              <li>AI Security Score development</li>
-              <li>Access and data-protection controls</li>
-              <li>Responsible adoption and risk assessment</li>
-              <li>Governance aligned with financial-services expectations</li>
-            </ul>
-            <div class="tags"><span class="tag">Responsible AI</span><span class="tag">Risk and compliance</span><span class="tag">Executive reporting</span></div>
-          </article>
-
-          <article class="project" data-state="active">
-            <div class="project-top"><h3>AI Score product partnership</h3><span class="status">In progress</span></div>
-            <p><strong>My role:</strong> I lead or oversee MillTech's contribution of enterprise requirements, compliance insight, product feedback and practical control scenarios.</p>
-            <p><strong>Expected value:</strong> Help shape a useful guardrail and controls product while strengthening accountable AI adoption internally.</p>
-            <div class="tags"><span class="tag">Product partnership</span><span class="tag">AI controls</span><span class="tag">Regulatory insight</span></div>
-          </article>
-
-          <article class="project" data-state="delivered">
-            <div class="project-top"><h3>Egnyte and legacy-service consolidation</h3><span class="status">Completed</span></div>
-            <p><strong>My role:</strong> I delivered or directly oversaw tenant consolidation, the MGIL Egnyte decommission, Exchange closure and required data continuity.</p>
-            <p><strong>Impact:</strong> Reduced platform fragmentation, removed legacy operational dependencies and simplified governance.</p>
-            <div class="tags"><span class="tag">Egnyte</span><span class="tag">Microsoft Exchange</span><span class="tag">Data migration</span></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="glass section" aria-labelledby="earlier-delivery-heading">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Earlier global delivery</p>
-            <h2 id="earlier-delivery-heading">Infrastructure, resilience and international operations</h2>
-            <p>Programmes delivered before MillTech that demonstrate sustained ownership of regulated infrastructure, global support, security improvement and office technology.</p>
-          </div>
-        </div>
-
-        <div class="employer-block">
-          <div class="employer-heading">
-            <h3>Bank of Singapore</h3>
-            <p>Cross-border banking infrastructure, resilience, workplace technology and global service delivery.</p>
-          </div>
-          <div class="projects">
-            <article class="project" data-state="delivered">
-              <div class="project-top"><h3>London–Luxembourg resilient hybrid infrastructure</h3><span class="status">Completed</span></div>
-              <p><strong>My role:</strong> I directly oversaw the replacement of the on-premises estate and delivery of redundancy between London and Luxembourg as part of the hybrid build.</p>
-              <p><strong>Impact:</strong> Established a more resilient cross-border platform with recovery capability and reduced dependency on ageing infrastructure.</p>
-              <div class="tags"><span class="tag">Hybrid infrastructure</span><span class="tag">Resilience</span><span class="tag">London and Luxembourg</span></div>
-            </article>
-
-            <article class="project" data-state="delivered">
-              <div class="project-top"><h3>Office refurbishment and audio-visual workplace fit-out</h3><span class="status">Completed</span></div>
-              <p><strong>My role:</strong> I delivered or directly oversaw the technology fit-out for the refurbished office, including workplace and audio-visual equipment.</p>
-              <p><strong>Impact:</strong> Provided a modern, supportable working environment aligned with the organisation's operational and collaboration needs.</p>
-              <div class="tags"><span class="tag">Workplace technology</span><span class="tag">Audio-visual systems</span><span class="tag">Office refurbishment</span></div>
-            </article>
-
-            <article class="project" data-state="delivered">
-              <div class="project-top"><h3>COVID operational resilience and remote-working support</h3><span class="status">Completed</span></div>
-              <p><strong>My role:</strong> I managed the technology resilience and continuity response required to support banking operations during COVID-19.</p>
-              <p><strong>Impact:</strong> Helped maintain secure access, user support and operational continuity during a period of significant disruption.</p>
-              <div class="tags"><span class="tag">Business continuity</span><span class="tag">Remote working</span><span class="tag">Operational resilience</span></div>
-            </article>
-
-            <article class="project" data-state="delivered">
-              <div class="project-top"><h3>OCBC and Bank of Singapore infrastructure integration</h3><span class="status">Completed</span></div>
-              <p><strong>My role:</strong> I oversaw back-end infrastructure integration between OCBC and Bank of Singapore, coordinating dependencies, controls and service impact.</p>
-              <p><strong>Impact:</strong> Supported more coherent banking infrastructure and service delivery across the combined environment.</p>
-              <div class="tags"><span class="tag">Infrastructure integration</span><span class="tag">Regulated banking</span><span class="tag">Service transition</span></div>
-            </article>
-
-            <article class="project" data-state="delivered">
-              <div class="project-top"><h3>Follow-the-sun global IT support model</h3><span class="status">Operational</span></div>
-              <p><strong>My role:</strong> I designed and managed a follow-the-sun support model across locations, teams and handover points.</p>
-              <p><strong>Impact:</strong> Extended service coverage and strengthened continuity for a globally distributed banking operation.</p>
-              <div class="tags"><span class="tag">Global support</span><span class="tag">Service management</span><span class="tag">Operating model</span></div>
-            </article>
-
-            <article class="project" data-state="delivered">
-              <div class="project-top"><h3>Secure printing</h3><span class="status">Completed</span></div>
-              <p><strong>My role:</strong> I designed the secure printing solution and dealt directly with the supplier on selection and implementation.</p>
-              <p><strong>Impact:</strong> Reduced the risk of sensitive documents being left unattended or accessed by the wrong person, strengthening data protection across the office.</p>
-              <div class="tags"><span class="tag">Secure printing</span><span class="tag">Data protection</span><span class="tag">Supplier management</span></div>
-            </article>
-          </div>
-        </div>
-
-        <div class="employer-block">
-          <div class="employer-heading">
-            <h3>JA Kemp</h3>
-            <p>Progressive infrastructure modernisation, security and compliance improvement, and international office delivery.</p>
-          </div>
-          <div class="projects">
-            <article class="project" data-state="delivered">
-              <div class="project-top"><h3>Server estate modernisation</h3><span class="status">Completed</span></div>
-              <p><strong>My role:</strong> I planned and delivered the progressive replacement and modernisation of the server estate over time.</p>
-              <p><strong>Impact:</strong> Reduced dependency on ageing systems and improved reliability, supportability and technology currency.</p>
-              <div class="tags"><span class="tag">Server infrastructure</span><span class="tag">Lifecycle management</span><span class="tag">Modernisation</span></div>
-            </article>
-
-            <article class="project" data-state="delivered">
-              <div class="project-top"><h3>Workplace security and compliance uplift</h3><span class="status">Completed</span></div>
-              <p><strong>My role:</strong> I strengthened technical controls and supporting practices across the working environment.</p>
-              <p><strong>Impact:</strong> Improved the firm's security posture and helped maintain a more controlled, compliant operating environment.</p>
-              <div class="tags"><span class="tag">Security controls</span><span class="tag">Compliance</span><span class="tag">Risk reduction</span></div>
-            </article>
-
-            <article class="project" data-state="delivered">
-              <div class="project-top"><h3>Cambridgeshire and Munich office build-outs</h3><span class="status">Completed</span></div>
-              <p><strong>My role:</strong> I delivered or directly supported the technology workstreams for office build-outs in Cambridgeshire and Munich.</p>
-              <p><strong>Impact:</strong> Enabled two locations with operational technology, connectivity and workplace services ready for occupation.</p>
-              <div class="tags"><span class="tag">International offices</span><span class="tag">Workplace delivery</span><span class="tag">Munich</span></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="glass section" aria-labelledby="applied-research-heading">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Applied research</p>
-            <h2 id="applied-research-heading">MSc capstone, now under live trial at MillTech</h2>
-            <p>Independent research extended into a working prototype now being trialled against real infrastructure.</p>
-          </div>
-        </div>
-        <div class="projects">
-          <article class="project" data-state="delivered">
+        <p class="results" role="status"></p>
+        <div class="projects" data-group>
+          <article class="project" data-state="delivered" data-topics="transformation commercial">
             <div class="project-top">
-              <h3>Automated Multi-Cloud Compliance Assurance Framework</h3>
-              <span class="status">Research completed</span>
+              <h3>Enterprise Technology Insourcing and Transformation</h3>
+              <span class="status">Delivered</span>
             </div>
-            <p><strong>My role:</strong> I conceived, designed and built AMCAF as my MSc capstone project, creating a provider-agnostic compliance framework for regulated financial services operating across AWS, Microsoft Azure and Google Cloud.</p>
-            <p><strong>Impact:</strong> Demonstrated how automated technical checks can improve multi-cloud compliance visibility by mapping cloud evidence to regulatory and security control objectives across multiple jurisdictions.</p>
-            <p><strong>Evidence:</strong> Developed a 20-control model and working Python prototype, validated with live scripted assessments against real AWS, Azure and GCP environments. Now registered internally at MillTech, where it is being trialled incrementally against production infrastructure.</p>
-            <div class="tags">
-              <span class="tag">AWS</span>
-              <span class="tag">Microsoft Azure</span>
-              <span class="tag">Google Cloud</span>
-              <span class="tag">Python</span>
-              <span class="tag">Regulatory compliance</span>
-              <span class="tag">Design Science Research</span>
+            <p><strong>MillTech</strong></p>
+            <p>Led the establishment of an in-house Enterprise Technology function, transitioning technology services from an outsourced delivery model to an internally managed operation.</p>
+            <p>Redefined service ownership, operational processes, supplier responsibilities and performance management, establishing greater accountability and direct alignment with business requirements.</p>
+            <p><strong>Business outcome:</strong> Improved SLA attainment from 83% to 99%, strengthened operational ownership and established a more responsive enterprise technology function.</p>
+            <div class="tags"><span class="tag">Transformation</span><span class="tag">Commercial Leadership</span></div>
+          </article>
+          <article class="project" data-state="historical" data-topics="international governance">
+            <div class="project-top">
+              <h3>International Technology Service Leadership</h3>
+              <span class="status">Leadership Experience</span>
             </div>
+            <p><strong>BOS Wealth Management Europe</strong></p>
+            <p>Led a 48-person international, follow-the-sun IT service desk through team leads and supervisors, supporting 24-hour technology service delivery.</p>
+            <p>Held accountability for service performance, resource allocation, escalations, operational priorities, change management and continual service improvement.</p>
+            <p><strong>Business contribution:</strong> Provided coordinated international service leadership, supporting operational continuity, consistent service standards and effective management of technology resources.</p>
+            <div class="tags"><span class="tag">International</span><span class="tag">Governance and Resilience</span></div>
+          </article>
+          <article class="project featured" data-state="advisory" data-topics="innovation commercial governance">
+            <div class="project-top">
+              <h3>AI Product Development and Enterprise Advisory</h3>
+              <span class="status">Advisory Contribution</span>
+            </div>
+            <p><strong>Confidential AI Technology Collaboration</strong></p>
+            <p>Contributed to the development and commercial evolution of an enterprise AI governance solution, working directly with founders and developers to align product capabilities with the operational, security and regulatory expectations of enterprise customers.</p>
+            <p>Strategic contributions included:</p>
+            <ul>
+              <li>Product functionality and feature recommendations.</li>
+              <li>Enterprise product testing and evaluation.</li>
+              <li>Engagement with founders and development teams.</li>
+              <li>Regulatory and technology governance guidance.</li>
+              <li>Identification of commercial opportunities and enterprise use cases.</li>
+              <li>Feedback influencing the product development roadmap.</li>
+              <li>Introduction of the solution into an enterprise environment.</li>
+            </ul>
+            <p><strong>Business contribution:</strong> Helped align an emerging AI technology solution with the practical governance, security and operational requirements of enterprise organisations.</p>
+            <div class="tags"><span class="tag">AI and Innovation</span><span class="tag">Commercial Leadership</span><span class="tag">Governance and Resilience</span></div>
+          </article>
+          <article class="project" data-state="delivered" data-topics="international transformation">
+            <div class="project-top">
+              <h3>New York Office Establishment</h3>
+              <span class="status">Delivered</span>
+            </div>
+            <p><strong>MillTech</strong></p>
+            <p>Led technology delivery for the establishment of the organisation's New York office, supporting international expansion and operational readiness within the United States.</p>
+            <p>Coordinated technology requirements, supplier engagement, stakeholder expectations and workplace technology delivery while maintaining alignment with established enterprise standards.</p>
+            <p><strong>Business outcome:</strong> Successfully delivered the technology capability required to support the organisation's US operations.</p>
+            <div class="tags"><span class="tag">International</span><span class="tag">Transformation</span></div>
+          </article>
+          <article class="project" data-state="delivered" data-topics="commercial governance">
+            <div class="project-top">
+              <h3>Cloud Financial Management and Cost Optimisation</h3>
+              <span class="status">Delivered</span>
+            </div>
+            <p><strong>MillTech</strong></p>
+            <p>Led a review of enterprise cloud expenditure to identify opportunities for financial efficiency while maintaining service performance and operational resilience.</p>
+            <p>Improved resource utilisation, commercial planning and technology expenditure governance.</p>
+            <p><strong>Business outcome:</strong> Reduced cloud expenditure by 35%, demonstrating the value of active financial management and continuous commercial optimisation.</p>
+            <div class="tags"><span class="tag">Commercial Leadership</span><span class="tag">Governance and Resilience</span></div>
+          </article>
+          <article class="project" data-state="historical" data-topics="commercial">
+            <div class="project-top">
+              <h3>Technology Financial Management and Forecasting</h3>
+              <span class="status">Leadership Experience</span>
+            </div>
+            <p><strong>BOS Wealth Management Europe</strong></p>
+            <p>Held responsibility for IT expenditure management and financial forecasting, ensuring that technology spending remained aligned with approved budgets, operational requirements and organisational priorities.</p>
+            <p>Managed supplier expenditure, procurement requirements and financial planning to support effective cost control and informed technology investment decisions.</p>
+            <p><strong>Business contribution:</strong> Strengthened financial accountability and maintained oversight of technology expenditure within a regulated wealth management environment.</p>
+            <div class="tags"><span class="tag">Commercial Leadership</span></div>
+          </article>
+          <article class="project" data-state="active" data-topics="innovation governance">
+            <details>
+              <summary>
+                <h3><span class="status">Ongoing</span>Enterprise AI Governance and Responsible Adoption<span class="preview">Responsible adoption, operational oversight and remediation.</span></h3>
+              </summary>
+            <p><strong>MillTech</strong></p>
+            <p>Participate in the ongoing governance and operational oversight of enterprise AI adoption, working with stakeholders to ensure responsible and consistent implementation.</p>
+            <p>Contribute to ongoing governance meetings focused on operational issues, remediation, opportunities for wider adoption and consistent coverage across supported browser environments.</p>
+            <p><strong>Business objective:</strong> Enable responsible AI adoption while maintaining appropriate security, governance and operational controls.</p>
+            <div class="tags"><span class="tag">AI and Innovation</span><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="active" data-topics="commercial transformation">
+            <details>
+              <summary>
+                <h3><span class="status">Ongoing</span>London Workplace Expansion<span class="preview">Technology capacity and collaboration for a growing London workplace.</span></h3>
+              </summary>
+            <p><strong>MillTech</strong></p>
+            <p>Leading the technology workstream supporting the expansion of the organisation's London workplace, ensuring that technology capacity, collaboration capabilities and workplace services remain aligned with business growth.</p>
+            <p>Responsibilities include requirements gathering, supplier coordination, expenditure management and delivery planning.</p>
+            <p><strong>Business objective:</strong> Provide a scalable and consistent working environment that supports organisational growth.</p>
+            <div class="tags"><span class="tag">Commercial Leadership</span><span class="tag">Transformation</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="active" data-topics="governance">
+            <details>
+              <summary>
+                <h3><span class="status">Ongoing</span>Enterprise Endpoint Security and Governance<span class="preview">Joint oversight of device security with the CISO and service providers.</span></h3>
+              </summary>
+            <p><strong>MillTech</strong></p>
+            <p>Work in partnership with the CISO and third-party technology service providers to maintain and continuously improve endpoint security, device governance and organisational security standards.</p>
+            <p>Coordinate security improvements, remediation activities and device lifecycle controls, balancing business usability with organisational risk requirements.</p>
+            <p><strong>Business objective:</strong> Maintain a secure, manageable and resilient endpoint environment through continuous improvement.</p>
+            <div class="tags"><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="evolving" data-topics="transformation">
+            <details>
+              <summary>
+                <h3><span class="status">Implemented and Evolving</span>Employee Onboarding and Process Automation<span class="preview">More consistent onboarding with fewer manual steps.</span></h3>
+              </summary>
+            <p><strong>MillTech</strong></p>
+            <p>Designed and implemented automation across selected stages of the employee onboarding process, reducing repetitive administrative activity and improving consistency, ownership and accountability.</p>
+            <p>Introduced more structured processes to support technology provisioning and operational coordination throughout the employee lifecycle.</p>
+            <p><strong>Business outcome:</strong> Reduced manual intervention and strengthened accountability across the onboarding process.</p>
+            <div class="tags"><span class="tag">Transformation</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="international governance transformation">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Operational Resilience and Business Continuity<span class="preview">Continuity planning and recovery assurance for international wealth management.</span></h3>
+              </summary>
+            <p><strong>BOS Wealth Management Europe</strong></p>
+            <p>Led and contributed to technology resilience initiatives supporting international wealth management operations.</p>
+            <p>Coordinated infrastructure modernisation, continuity planning, recovery assurance and engagement with international stakeholders to support business resilience and regulatory expectations.</p>
+            <p><strong>Business contribution:</strong> Strengthened organisational preparedness and technology service continuity within a regulated financial services environment.</p>
+            <div class="tags"><span class="tag">International</span><span class="tag">Governance and Resilience</span><span class="tag">Transformation</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="transformation">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Cambridge Office Establishment<span class="preview">Technology delivery for the firm’s regional expansion.</span></h3>
+              </summary>
+            <p><strong>J A Kemp LLP</strong></p>
+            <p>Based in the London office, I played an instrumental role in the technology workstream supporting the establishment of the firm's Cambridge office.</p>
+            <p>Contributed to infrastructure deployment, workplace technology provisioning and operational readiness, supporting the establishment of technology services aligned with the firm's existing standards.</p>
+            <p><strong>Business outcome:</strong> Enabled the successful establishment of technology services supporting the firm's regional expansion.</p>
+            <div class="tags"><span class="tag">Transformation</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="historical" data-topics="international governance">
+            <details>
+              <summary>
+                <h3><span class="status">Leadership Experience</span>Munich Technology Operations<span class="preview">On-site support to restore service stability in Munich.</span></h3>
+              </summary>
+            <p><strong>J A Kemp LLP</strong></p>
+            <p>Provided on-site technology support at the firm's Munich office during periods of operational difficulty, working to resolve infrastructure and service-related issues and restore operational stability.</p>
+            <p><strong>Business contribution:</strong> Supported service continuity and operational resilience across international office locations.</p>
+            <div class="tags"><span class="tag">International</span><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="historical" data-topics="commercial">
+            <details>
+              <summary>
+                <h3><span class="status">Leadership Experience</span>Technology Budget Forecasting and Cost Control<span class="preview">Annual expenditure planning and budget oversight in legal services.</span></h3>
+              </summary>
+            <p><strong>Covington &amp; Burling LLP</strong></p>
+            <p>Held responsibility for annual technology expenditure forecasting within my area of responsibility, monitoring expenditure against approved budgets and ensuring that technology requirements were delivered within agreed financial parameters.</p>
+            <p>Combined financial planning responsibilities with operational technology delivery and workplace improvement initiatives.</p>
+            <p><strong>Business contribution:</strong> Supported disciplined expenditure management and the effective delivery of technology investment within an international legal services environment.</p>
+            <div class="tags"><span class="tag">Commercial Leadership</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="commercial transformation">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Workplace Technology Modernisation<span class="preview">Collaboration upgrades delivered with financial oversight.</span></h3>
+              </summary>
+            <p><strong>Covington &amp; Burling LLP</strong></p>
+            <p>Oversaw a significant workplace technology upgrade supporting collaboration and technology-enabled working within an international legal services environment.</p>
+            <p>Combined operational delivery with financial oversight and coordination of technology requirements.</p>
+            <p><strong>Business contribution:</strong> Supported the modernisation of workplace collaboration capabilities while maintaining expenditure controls.</p>
+            <div class="tags"><span class="tag">Commercial Leadership</span><span class="tag">Transformation</span></div>
+            </details>
           </article>
         </div>
       </section>
-
-      <section class="glass section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Additional delivery</p>
-            <h2>Breadth behind the case studies</h2>
-          </div>
-        </div>
-        <div class="additional-grid">
-          <div class="additional-item"><strong>Purview DLP and labels</strong>Information protection policy and controlled rollout.</div>
-          <div class="additional-item"><strong>DR and business continuity</strong>Biannual testing, RTO/RPO review and recovery improvement.</div>
-          <div class="additional-item"><strong>Telephony consolidation</strong>Platform, recording, supplier and compliance coordination.</div>
-          <div class="additional-item"><strong>RBAC and Egnyte permissions</strong>Clearer role models, ownership and access review.</div>
-          <div class="additional-item"><strong>Passkeys pilot</strong>Phishing-resistant authentication with usability evidence.</div>
-          <div class="additional-item"><strong>Asset and Intune integration</strong>Stronger lifecycle records, reconciliation and auditability.</div>
-          <div class="additional-item"><strong>Hardware standardisation</strong>Reduced variation across endpoint and dock profiles.</div>
-          <div class="additional-item"><strong>Procurement controls</strong>Bechtle credit and finance portal; less ad hoc purchasing.</div>
-          <div class="additional-item"><strong>Ransomware and data controls</strong>Dropbox blocking, alerting and endpoint protection.</div>
+      <section class="glass section" data-group>
+        <h2>Additional professional projects</h2>
+        <div class="projects">
+          <article class="project" data-state="delivered" data-topics="governance">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Privileged Access Governance<span class="preview">Accountability for administrative access.</span></h3>
+              </summary>
+            <p><strong>MillTech</strong></p>
+            <p>Led changes to administrative access so that staff could carry out authorised work with clearer accountability and less reliance on standing privileges.</p>
+            <div class="tags"><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="transformation">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Enterprise Service Consolidation<span class="preview">Simpler services and continuity of data.</span></h3>
+              </summary>
+            <p><strong>MillTech</strong></p>
+            <p>Oversaw the consolidation of enterprise services, preserving data continuity while reducing platform fragmentation and simplifying governance.</p>
+            <div class="tags"><span class="tag">Transformation</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="transformation governance">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Banking Technology Integration<span class="preview">Managing dependencies during banking integration.</span></h3>
+              </summary>
+            <p><strong>BOS Wealth Management Europe</strong></p>
+            <p>Oversaw the integration of banking technology services, coordinating dependencies and controls to manage the impact on operations.</p>
+            <div class="tags"><span class="tag">Transformation</span><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="transformation">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Workplace Refurbishment and Collaboration<span class="preview">Collaboration technology for a refurbished office.</span></h3>
+              </summary>
+            <p><strong>BOS Wealth Management Europe</strong></p>
+            <p>Oversaw workplace technology delivery during an office refurbishment, giving staff a modern environment for collaboration.</p>
+            <div class="tags"><span class="tag">Transformation</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="governance">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Pandemic Operational Resilience<span class="preview">Banking operations and remote working during COVID-19.</span></h3>
+              </summary>
+            <p><strong>BOS Wealth Management Europe</strong></p>
+            <p>Managed the technology response to COVID-19, helping banking teams maintain secure access, remote support and continuity of service.</p>
+            <div class="tags"><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="governance commercial">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Secure Printing and Information Protection<span class="preview">Protecting sensitive documents at the point of printing.</span></h3>
+              </summary>
+            <p><strong>BOS Wealth Management Europe</strong></p>
+            <p>Designed a secure printing service and worked with the supplier on selection and delivery to reduce the risk of unauthorised access to documents.</p>
+            <div class="tags"><span class="tag">Governance and Resilience</span><span class="tag">Commercial Leadership</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="transformation governance">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Server Infrastructure Modernisation<span class="preview">Phased renewal of ageing infrastructure.</span></h3>
+              </summary>
+            <p><strong>J A Kemp LLP</strong></p>
+            <p>Planned and delivered phased infrastructure replacement to improve reliability and reduce reliance on ageing systems.</p>
+            <div class="tags"><span class="tag">Transformation</span><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="delivered" data-topics="governance">
+            <details>
+              <summary>
+                <h3><span class="status">Delivered</span>Workplace Security and Compliance<span class="preview">Risk reduction in legal services.</span></h3>
+              </summary>
+            <p><strong>J A Kemp LLP</strong></p>
+            <p>Strengthened workplace controls and supporting practices to reduce risk and support compliance in a legal services environment.</p>
+            <div class="tags"><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="experience" data-topics="governance">
+            <details>
+              <summary>
+                <h3><span class="status">Selected Experience</span>Information Governance and Data Protection<span class="preview">Policy and safeguards for sensitive information.</span></h3>
+              </summary>
+            <p>Contributed to information protection policy and the controlled introduction of safeguards for sensitive data.</p>
+            <div class="tags"><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="experience" data-topics="transformation governance commercial">
+            <details>
+              <summary>
+                <h3><span class="status">Selected Experience</span>Telecommunications Consolidation<span class="preview">Supplier coordination and recording requirements.</span></h3>
+              </summary>
+            <p>Coordinated supplier, recording and compliance requirements for the consolidation of telephony services.</p>
+            <div class="tags"><span class="tag">Transformation</span><span class="tag">Governance and Resilience</span><span class="tag">Commercial Leadership</span></div>
+            </details>
+          </article>
+          <article class="project print-next" data-state="experience" data-topics="governance">
+            <details>
+              <summary>
+                <h3><span class="status">Selected Experience</span>Identity and Permissions Governance<span class="preview">Clearer access reviews and ownership.</span></h3>
+              </summary>
+            <p>Clarified roles and ownership to support consistent access reviews and accountability for permissions.</p>
+            <div class="tags"><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="experience" data-topics="innovation governance">
+            <details>
+              <summary>
+                <h3><span class="status">Selected Experience</span>Passwordless Authentication<span class="preview">Assessing security and usability in a pilot.</span></h3>
+              </summary>
+            <p>Piloted phishing-resistant authentication to assess usability alongside security requirements.</p>
+            <div class="tags"><span class="tag">AI and Innovation</span><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="experience" data-topics="governance">
+            <details>
+              <summary>
+                <h3><span class="status">Selected Experience</span>Technology Asset Lifecycle Management<span class="preview">Asset records, reconciliation and auditability.</span></h3>
+              </summary>
+            <p>Improved asset records and reconciliation to support lifecycle decisions and auditability.</p>
+            <div class="tags"><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="experience" data-topics="transformation">
+            <details>
+              <summary>
+                <h3><span class="status">Selected Experience</span>Hardware Standardisation<span class="preview">Consistency across workplace equipment.</span></h3>
+              </summary>
+            <p>Reduced hardware variation to make workplace equipment more consistent across the organisation.</p>
+            <div class="tags"><span class="tag">Transformation</span></div>
+            </details>
+          </article>
+          <article class="project" data-state="experience" data-topics="commercial governance">
+            <details>
+              <summary>
+                <h3><span class="status">Selected Experience</span>Procurement and Supplier Governance<span class="preview">Purchasing controls and supplier expenditure oversight.</span></h3>
+              </summary>
+            <p>Strengthened procurement controls to reduce ad hoc purchasing and improve oversight of supplier expenditure.</p>
+            <div class="tags"><span class="tag">Commercial Leadership</span><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
         </div>
       </section>
-
+      <section class="glass section" data-group>
+        <h2>Applied Research and Innovation</h2>
+        <div class="projects">
+          <article class="project featured" data-state="research" data-topics="research innovation governance">
+            <details>
+              <summary>
+                <h3><span class="status">Research Completed</span>Automated Multi-Cloud Compliance Assurance Framework (AMCAF)<span class="preview">Independent MSc research into automated multi-cloud compliance assurance.</span></h3>
+              </summary>
+            <p><strong>University of Essex</strong></p>
+            <p>I designed and developed an automated compliance assurance framework at the University of Essex as part of my MSc Enterprise IT Management. I was awarded the MSc with Distinction.</p>
+            <p>The research investigated how financial institutions could improve regulatory assurance across heterogeneous cloud environments through the automated mapping and validation of technology controls.</p>
+            <p>Developed a working Python-based prototype incorporating:</p>
+            <ul>
+              <li>Regulatory control interpretation.</li>
+              <li>Cross-cloud control mapping.</li>
+              <li>Automated validation logic.</li>
+              <li>Compliance reporting and visualisation.</li>
+              <li>A library of 20 technology controls.</li>
+            </ul>
+            <p>The framework explored regulatory and industry requirements across multiple jurisdictions, with application to Microsoft Azure, Amazon Web Services and Google Cloud Platform.</p>
+            <p>Research outcome: Demonstrated the potential for automated, repeatable and evidence-driven compliance assurance across multi-cloud environments.</p>
+            <div class="hero-actions">
+              <a class="button" href="https://dma-1970.github.io/AMCAF/index.html" target="_blank" rel="noopener noreferrer">Explore AMCAF Research</a>
+              <a class="button secondary" href="university-of-essex.html">University of Essex portfolio</a>
+            </div>
+            <div class="tags"><span class="tag">Research</span><span class="tag">AI and Innovation</span><span class="tag">Governance and Resilience</span></div>
+            </details>
+          </article>
+        </div>
+      </section>
       <section class="glass closing">
         <div>
-          <p class="eyebrow">Leadership direction</p>
-          <h2>Head of Enterprise Technology / Director of Enterprise IT</h2>
-          <p>This portfolio demonstrates sustained accountability across infrastructure modernisation, cross-border banking technology, operations, architecture, cyber security, compliance, commercial stewardship, suppliers, people, international workplace expansion and AI governance—while retaining the technical depth to deliver personally where required.</p>
+          <h2>Enterprise Technology Leadership</h2>
+          <p>My approach to technology leadership combines commercial judgement, regulatory awareness, operational accountability and people development. I believe the most effective technology functions create an environment in which businesses can grow confidently, employees can perform effectively and organisational risks are understood and managed.</p>
         </div>
-        <a class="button" href="index.html">Explore the full portfolio</a>
+        <div class="hero-actions">
+          <a class="button" href="cv.html">View Executive CV</a>
+          <a class="button secondary" href="university-of-essex.html">Explore Academic Research</a>
+        </div>
       </section>
     </main>
-
-    <footer>David Mobolaji Abiodun MSc · Enterprise Technology Leadership · Updated September 2026</footer>
+    <footer>David Mobolaji Abiodun MSc · Enterprise Technology Leader · Updated December 2026</footer>
   </div>
-
   <script>
-    const buttons = [...document.querySelectorAll(".filter")];
-    const projects = [...document.querySelectorAll(".project")];
+    const buttons = document.querySelectorAll(".filter");
+    const projects = document.querySelectorAll(".project");
+    const groups = document.querySelectorAll("[data-group]");
+    const results = document.querySelector(".results");
 
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-        projects.forEach((project) => {
-          project.hidden = filter !== "all" && project.dataset.state !== filter;
-        });
+    function filterProjects(selected) {
+      const key = selected.dataset.filter;
+      let count = 0;
+      buttons.forEach(button => button.setAttribute("aria-pressed", String(button === selected)));
+      projects.forEach(project => {
+        const { state, topics } = project.dataset;
+        const matches = key === "all" || topics.split(" ").includes(key)
+          || (key === "delivered" && state === "delivered")
+          || (key === "ongoing" && ["active", "evolving"].includes(state));
+        project.hidden = !matches;
+        if (matches) count++;
       });
+      groups.forEach(group => {
+        group.hidden = !group.querySelector(".project:not([hidden])");
+      });
+      results.textContent = count + " of " + projects.length + " projects shown";
+    }
+
+    buttons.forEach(button => button.addEventListener("click", () => filterProjects(button)));
+    filterProjects(buttons[0]);
+
+    let collapsed = [];
+    window.addEventListener("beforeprint", () => {
+      collapsed = [...document.querySelectorAll("details:not([open])")];
+      collapsed.forEach(item => { item.open = true; });
+    });
+    window.addEventListener("afterprint", () => {
+      collapsed.forEach(item => { item.open = false; });
     });
   </script>
 </body>

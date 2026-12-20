@@ -131,20 +131,28 @@
         @media (max-width: 480px) {
             .cards { grid-template-columns:1fr; }
         }
-        @page { size:A4; margin:12mm 15mm; }
+        @page {
+      size: A4 portrait;
+      margin: 12mm 14mm 14mm;
+      @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Arial, sans-serif; color: #284563; }
+    }
         @media print {
-            body,.cv-container,.intro,header,.summary,.content { display:block; padding:0; margin:0; width:auto; min-height:0; font-size:10pt; line-height:1.35; }
+            body,.cv-container,.intro,header,.summary,.content { display:block; padding:0; margin:0; width:auto; min-height:0; font-size:9.75pt; line-height:1.26; }
             * { box-shadow:none !important; background:white !important; color:#172d40 !important; backdrop-filter:none !important; }
+            .cv-container { max-width:none; }
+            header .title { font-size:12pt; }
+            header a { padding:1pt 4pt; }
+            article:nth-of-type(n+3), article h4 + ul { break-inside:avoid; }
             .back-btn,.profile-image,footer,.more { display:none; }
             h1 { font-size:19pt; }
             .domains, header a, .dates { font-size:9pt; }
             header a { display:inline-block; }
-            h2 { font-size:12pt; margin:12pt 0 6pt; padding-bottom:3pt; border-width:1pt; }
+            h2 { font-size:12pt; margin:9pt 0 5pt; padding-bottom:3pt; border-width:1pt; }
             h3 { font-size:11pt; }
             h4 { margin:6pt 0 3pt; font-size:10pt; }
             .summary p + p, section + section, article + article { margin-top:6pt; }
             article + article { padding-top:6pt; }
-            li { font-size:9.5pt; line-height:1.24; margin-bottom:2pt; }
+            li { font-size:9.25pt; line-height:1.21; margin-bottom:1.5pt; }
             .job-header { margin-bottom:3pt; }
             .cards { grid-template-columns:repeat(4,1fr); gap:5pt; font-size:9pt; }
             .metric { font-size:17pt; }
@@ -185,7 +193,7 @@
 <ul class="cards">
     <li><span class="metric">99%</span><strong>SLA Attainment</strong><small>Improved from 83%</small></li>
     <li><span class="metric">35%</span><strong>Cloud Cost Reduction</strong><small>Cloud expenditure optimisation</small></li>
-    <li><span class="metric">48</span><strong>International Team Leadership</strong><small>Follow-the-sun service operations</small></li>
+    <li><span class="metric">48</span><strong>Technology Professionals Led</strong><small>International service operations</small></li>
     <li><span class="metric">20+</span><strong>Years of Experience</strong><small>Cross-sector technology leadership</small></li>
 </ul></section>
 <section class="">
@@ -205,6 +213,10 @@
     <li>Identity and Access Governance</li>
     <li>IT Service Management</li>
     <li>AI Governance and Automation</li>
+    <li>AI Product Development and Advisory</li>
+    <li>Technology Commercialisation</li>
+    <li>Enterprise Innovation</li>
+    <li>Financial Forecasting and Budgetary Control</li>
 </ul>
 </section>
 <section class="">
@@ -219,16 +231,14 @@
     <li>Define and deliver enterprise technology strategy aligned with business objectives, regulatory obligations, operational resilience and organisational growth.</li>
     <li>Established an in-house Enterprise Technology function, successfully transitioning services from an outsourced operating model and strengthening internal accountability.</li>
     <li>Manage technology budgets, CAPEX and OPEX planning, procurement, supplier relationships and commercial negotiations.</li>
-    <li>Partner with the CISO and senior stakeholders to strengthen cybersecurity governance, regulatory assurance and technology risk management.</li>
-    <li>Produce executive reporting, performance metrics and technology investment recommendations to support strategic decision-making.</li>
-    <li>Provide governance for the responsible use of emerging technologies.</li>
+    <li>Partner with the CISO and senior stakeholders on cybersecurity, regulatory assurance and the responsible use of emerging technologies.</li>
+    <li>Report service performance to senior stakeholders and recommend technology investments aligned with business priorities.</li>
 </ul>
 <h4>Business Transformation and International Expansion</h4>
 <ul class="">
-    <li>Led technology delivery for international business expansion.</li>
+    <li>Led and completed technology delivery for the New York office, supporting the organisation's expansion into the US.</li>
     <li>Led workplace technology planning to support business growth in the UK.</li>
-    <li>Directed the modernisation of enterprise applications, cloud services and the digital workplace.</li>
-    <li>Oversaw access governance throughout the employee lifecycle.</li>
+    <li>Directed the modernisation of enterprise applications, cloud services and the digital workplace, overseeing access governance throughout the employee lifecycle.</li>
     <li>Oversee business continuity, disaster recovery, technology risk and third-party assurance activities.</li>
 </ul>
 <h4>Selected Achievements</h4>
@@ -237,7 +247,7 @@
     <li>Reduced cloud expenditure by <strong>35%</strong> through more efficient use of resources and commercial planning.</li>
     <li>Strengthened the organisation's cybersecurity posture through targeted security improvements, enhanced identity governance and closer alignment with information security objectives.</li>
     <li>Improved commercial efficiency by consolidating technology services and supplier arrangements.</li>
-    <li>Established structured technology performance reporting, operational documentation and continual service improvement processes.</li>
+    <li>Established operational documentation and continual service improvement processes.</li>
 </ul>
 </article>
 <article>
@@ -247,11 +257,11 @@
 <p>Responsible for UK technology operations, infrastructure strategy, information security and regulatory technology controls within an international wealth management organisation, working closely with stakeholders across London, Luxembourg and Singapore.</p>
 <h4>Technology Governance and Regulatory Assurance</h4>
 <ul class="">
-    <li>Directed UK technology operations in alignment with international group standards and regulatory expectations associated with the Financial Conduct Authority, Monetary Authority of Singapore and Luxembourg's Commission de Surveillance du Secteur Financier.</li>
+    <li>Aligned UK technology operations with group standards and the regulatory expectations of the Financial Conduct Authority, the Monetary Authority of Singapore and Luxembourg's Commission de Surveillance du Secteur Financier.</li>
     <li>Undertook Local Information Security Officer (LISO) responsibilities, supporting information security governance, risk assessment and regulatory assurance.</li>
-    <li>Partnered with internal and external auditors, compliance teams and international stakeholders to implement technology controls and manage remediation activities.</li>
-    <li>Strengthened information protection, retention and data governance to support compliance and audit readiness.</li>
+    <li>Worked with internal and external auditors, compliance teams and international stakeholders to implement controls, manage remediation and strengthen information protection, retention and data governance.</li>
     <li>Managed critical technology suppliers, procurement and third-party service arrangements.</li>
+    <li>Held responsibility for IT expenditure management, financial forecasting and budgetary oversight, ensuring technology expenditure remained aligned with approved financial plans and operational requirements.</li>
 </ul>
 <h4>International Leadership and Service Management</h4>
 <ul class="">
@@ -261,8 +271,7 @@
 </ul>
 <h4>Infrastructure Transformation and Operational Resilience</h4>
 <ul class="">
-    <li>Led the development of resilient technology services to support international operations.</li>
-    <li>Strengthened business continuity through recovery planning and assurance.</li>
+    <li>Led the development of resilient technology services for international operations, strengthening business continuity through recovery planning and assurance.</li>
     <li>Improved physical and information security in line with organisational requirements.</li>
     <li>Managed technology delivery for workplace transformation.</li>
 </ul>
@@ -275,7 +284,8 @@
     <li>Managed and optimised technology services supporting business-critical legal work.</li>
     <li>Maintained secure access to applications and digital workplace services.</li>
     <li>Contributed to information security, business continuity and operational resilience.</li>
-    <li>Supported technology delivery for international office expansion.</li>
+    <li>Played an instrumental role in technology delivery supporting the establishment of the firm's Cambridge office.</li>
+    <li>Provided on-site operational technology support in Munich, resolving service-related issues and supporting business continuity.</li>
     <li>Maintained infrastructure supporting the confidentiality and availability of sensitive client and intellectual property information.</li>
 </ul>
 </article>
@@ -288,6 +298,7 @@
     <li>Delivered network, desktop and application support to legal professionals and business services teams.</li>
     <li>Supported technology operations within an environment handling confidential client information and sensitive legal matters.</li>
     <li>Oversaw a significant workplace technology upgrade, modernising collaboration capabilities within an international legal services environment.</li>
+    <li>Managed annual technology expenditure forecasting within my area of responsibility, monitoring expenditure against approved budgets and maintaining financial discipline across technology delivery activities.</li>
     <li>Provided international operational support and responded to critical incidents.</li>
 </ul>
 </article>
@@ -303,6 +314,10 @@
 </ul>
 </section>
 <section class="">
+<h2>AI Product Development and Enterprise Advisory</h2>
+<p>Contributed to the development and commercial evolution of an enterprise AI governance solution, working directly with founders and developers to influence product strategy, regulatory alignment, enterprise testing and commercial opportunities.</p>
+</section>
+<section>
 <h2>Education</h2>
 <div class="job-header">
 <h3><a href="university-of-essex.html">MSc Enterprise IT Management with Distinction</a></h3>
