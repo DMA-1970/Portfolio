@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Continuous Development - David Mobolaji Abiodun MSc</title>
+    <title>Professional Development and Credentials | David Mobolaji Abiodun MSc</title>
     <meta name="author" content="David Mobolaji Abiodun MSc">
-    <meta property="og:title" content="Continuous Development - David Mobolaji Abiodun MSc">
-    <meta name="twitter:title" content="Continuous Development - David Mobolaji Abiodun MSc">
+    <meta name="description" content="Explore David Mobolaji Abiodun’s MSc with Distinction, professional certifications, independent cloud compliance research and continuing development in technology leadership.">
+    <meta property="og:title" content="Professional Development and Credentials | David Mobolaji Abiodun MSc">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Explore David Mobolaji Abiodun’s MSc with Distinction, professional certifications, independent cloud compliance research and continuing development in technology leadership.">
+    <meta property="og:url" content="https://dma-1970.github.io/Portfolio/continuous-development.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Professional Development and Credentials | David Mobolaji Abiodun MSc">
+    <meta name="twitter:description" content="Explore David Mobolaji Abiodun’s MSc with Distinction, professional certifications, independent cloud compliance research and continuing development in technology leadership.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
@@ -18,11 +24,10 @@
         }
 
         body, html {
-            height: 100%;
+            min-height: 100%;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             color: #ffffff;
-            overflow-x: hidden;
-            position: relative;
+            overflow-wrap: anywhere;
         }
 
         /* Blurred background with dark overlay */
@@ -51,324 +56,196 @@
             z-index: -1;
         }
 
-        /* Transparent overlay container */
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 40px 20px;
-            overflow-y: auto;
-            animation: fadeIn 1s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* Main container */
-        .container {
-            max-width: 900px;
-            width: 100%;
-            animation: slideUp 0.8s ease-out;
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
+        body { isolation: isolate; line-height: 1.6; }
+        .container { width: min(900px, 100% - 2rem); margin: auto; padding: 2rem 0; }
+        .header { text-align: center; margin-bottom: 2rem; }
+        .name { font: 600 1.22rem/1.4 Montserrat, sans-serif; }
+        .name span { font-size: 0.75em; }
+        .role { color: #6ee7b7; margin: 0.25rem 0 1.4rem; }
         .header h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 3em;
-            font-weight: 700;
-            margin-bottom: 15px;
-            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font: 700 clamp(1.85rem, 5.5vw, 3rem)/1.13 Montserrat, sans-serif;
+            text-wrap: balance;
             letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff, #e0e7ff);
+            background-clip: text;
+            color: transparent;
         }
-
-        /* Content section */
-        .content-section {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 20px;
-            padding: 35px 40px;
-            margin-bottom: 30px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .content-section:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 15px rgba(21, 87, 36, 0.25),
-                        0 8px 32px rgba(0, 0, 0, 0.2);
-            border-color: rgba(21, 87, 36, 0.3);
-            background: rgba(255, 255, 255, 0.09);
-        }
-
-        /* Certification list */
-        .certification-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .certification-list li {
-            font-size: 1.05em;
-            line-height: 1.8;
-            color: #d4dff5;
-            margin-bottom: 15px;
-            padding-left: 25px;
-            position: relative;
-            text-align: justify;
-        }
-
-        .certification-list li:before {
-            content: '✓';
-            color: #6ee7b7;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-            top: 0;
-        }
-
-        .certification-list li:last-child {
-            margin-bottom: 0;
-        }
-
-        .certification-list li.ongoing {
-            color: #ff6b35;
-        }
-
-        /* Education / certification entries */
-        .education-item {
-            padding-bottom: 14px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .education-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .degree {
-            font-size: 1em;
-            font-weight: 600;
-            color: #ffffff;
-            margin-bottom: 3px;
-        }
-
-        .institution {
-            font-size: 0.9em;
-            font-weight: 400;
-            color: #a8b8d8;
-            margin-bottom: 2px;
-            line-height: 1.6;
-        }
-
-        .graduation-year {
-            font-size: 0.85em;
-            color: #6ee7b7;
-            font-style: italic;
-        }
-
-        .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.1em;
-            font-weight: 600;
-            color: #ffffff;
-            letter-spacing: 0.5px;
-            margin: 28px 0 18px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .focus-list {
-            list-style: none;
-            padding: 0;
-            margin-top: 8px;
-        }
-
-        .focus-list li {
-            font-size: 0.95em;
-            line-height: 1.8;
-            color: #d4dff5;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .focus-list li:before {
-            content: '▸';
-            color: #6ee7b7;
-            position: absolute;
-            left: 0;
-        }
-
-        .cpd-summary {
-            font-size: 1em;
-            line-height: 1.8;
-            color: #d4dff5;
-            font-weight: 300;
-            margin: 24px 0 0;
-        }
-
-        /* Back link */
-        .back-link {
-            display: flex;
+        a { color: #d4dff5; text-underline-offset: 0.25em; }
+        a:hover { color: #fff; }
+        a:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 4px; }
+        .skip { position: absolute; left: 1rem; top: 1rem; padding: 0.7rem; background: #101d32; z-index: 2; }
+        .skip:not(:focus) { transform: translateY(-180%); }
+        nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+        nav a, .button {
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            margin-top: 35px;
-        }
-
-        .back-link a {
-            padding: 12px 24px;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            min-height: 44px;
             border-radius: 25px;
-            color: #d4dff5;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-size: 0.95em;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            padding: 0.6rem 1rem;
+            font-size: 0.94rem;
             font-weight: 500;
+            text-decoration: none;
         }
-
-        .back-link a:hover {
-            background: rgba(255, 255, 255, 0.12);
-            transform: translateY(-2px);
-            box-shadow: 0 0 15px rgba(21, 87, 36, 0.25);
-            border-color: rgba(21, 87, 36, 0.3);
-            color: #ffffff;
+        nav a:hover, .button:hover { background: rgba(255,255,255,0.15); }
+        .button { margin-top: 1.15rem; }
+        .content-section {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: clamp(1.2rem, 4vw, 2.45rem);
+            margin-bottom: 1.3rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
         }
-
-        /* Responsive design */
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2.5em;
-            }
-
-            .content-section {
-                padding: 25px 30px;
-            }
-
-            .overlay {
-                padding: 15px;
-            }
-
-            .certification-list li {
-                font-size: 1em;
-            }
+        h2, h3 { line-height: 1.35; text-wrap: pretty; }
+        h2 { font-family: Montserrat, sans-serif; font-size: clamp(1.18rem, 3vw, 1.5rem); margin-bottom: 1rem; }
+        h3 { font-size: 1.04rem; font-weight: 600; }
+        .academic h3 { font-size: clamp(1.25rem, 3vw, 1.65rem); }
+        main p, li { color: #d4dff5; }
+        main p + p, ul, h3 + .description { margin-top: 0.85rem; }
+        .entry + .entry { margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1rem; }
+        .record { margin-top: 0.3rem; font-size: 0.95rem; }
+        .record span, .record time { color: #6ee7b7; }
+        .type { color: #a8b8d8; margin-top: 0.2rem; font-size: 0.9rem; }
+        ul { padding-left: 1.25rem; }
+        li::marker { color: #6ee7b7; }
+        .interests { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.7rem 2rem; }
+        @media (max-width: 640px) {
+            .interests { grid-template-columns: 1fr; }
+            nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+            nav a { padding-inline: 0.4rem; text-align: center; }
+            .container { padding-top: 1rem; }
         }
-
-        @media (max-width: 480px) {
-            .header h1 {
-                font-size: 2em;
-            }
-
-            .content-section {
-                padding: 20px 25px;
-            }
+        @media (prefers-reduced-motion: no-preference) {
+            .container { animation: fadeIn 0.45s ease-out; }
+            @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        }
+        @media (forced-colors: active) {
+            .header h1 { color: CanvasText; }
+        }
+        @page { size: A4 portrait; margin: 16mm; }
+        @media print {
+            * { background: white !important; color: #172d40 !important; box-shadow: none !important; backdrop-filter: none !important; animation: none !important; outline: none !important; }
+            body::before, body::after, nav, .skip, .button, .research-link { display: none; }
+            body { font: 11pt/1.4 Inter, sans-serif; }
+            .container { width: auto; padding: 0; }
+            .header { margin-bottom: 12pt; }
+            .role { margin: 2pt 0 9pt; }
+            .header h1 { font-size: 21pt; }
+            .content-section { padding: 0; margin: 0 0 15pt; border: 0; break-inside: avoid; }
+            h2 { font-size: 14pt; border-bottom: 1pt solid #adbdcf; padding-bottom: 4pt; margin-bottom: 6pt; }
+            h3, .academic h3 { font-size: 11pt; }
+            .entry + .entry { margin-top: 6pt; padding-top: 0; border: 0; }
+            .record, .type { font-size: 10pt; margin-top: 1pt; }
+            .history { break-before: page; }
+            .interests { grid-template-columns: 1fr 1fr; gap: 5pt 20pt; }
         }
     </style>
 </head>
 <body>
-    <div class="overlay">
-        <div class="container">
-            <!-- Header -->
-            <div class="header">
-                <h1>Continuous Development</h1>
-            </div>
-
-            <!-- Certifications Section -->
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="container">
+        <nav aria-label="Portfolio">
+            <a href="index.html">Home</a>
+            <a href="cv.html">Executive CV</a>
+            <a href="WorkProjects.html">Professional Projects</a>
+            <a href="university-of-essex.html">Academic Portfolio</a>
+        </nav>
+        <header class="header">
+            <p class="name">David Mobolaji Abiodun&nbsp;<span>MSc</span></p>
+            <p class="role">Enterprise Technology Leader</p>
+            <h1>Professional Development and Credentials</h1>
+        </header>
+        <main id="main" tabindex="-1">
             <div class="content-section">
-
-                <div class="education-item">
-                    <div class="degree">MSc Enterprise IT Management with Distinction</div>
-                    <div class="institution">University of Essex</div>
-                    <div class="graduation-year">April 2024 &ndash; August 2026</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="degree">Microsoft Certified: Cybersecurity Architect Expert (SC-100)</div>
-                    <div class="graduation-year">2026</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="degree">Microsoft Certified: Identity and Access Administrator Associate (SC-300)</div>
-                    <div class="graduation-year">2026</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="degree">Microsoft Certified: Information Protection and Compliance Administrator Associate (SC-400)</div>
-                    <div class="graduation-year">2024</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="degree">ITIL® 4 Foundation</div>
-                    <div class="graduation-year">January 2024</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="degree">Microsoft Certified: Azure Fundamentals (AZ-900)</div>
-                    <div class="graduation-year">2024</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="degree">Microsoft Certified: Microsoft 365 Fundamentals (MS-900)</div>
-                    <div class="graduation-year">2024</div>
-                </div>
-
-                <div class="education-item">
-                    <div class="degree">Professional Membership</div>
-                    <div class="institution">
-                        BCS, The Chartered Institute for IT<br>
-                        Student Member
-                    </div>
-                </div>
-
-                <p class="cpd-summary">I believe continuous professional development is fundamental to effective technology leadership. By combining academic research, industry-recognised certifications, professional memberships, and practical enterprise experience, I continue to strengthen my expertise in cloud governance, cybersecurity, operational resilience, enterprise architecture, and regulatory compliance.</p>
-
-                <h2 class="section-title">Current Areas of Focus</h2>
-
-                <ul class="focus-list">
-                    <li>Multi-cloud governance</li>
-                    <li>AI governance and responsible AI adoption</li>
-                    <li>Operational resilience</li>
-                    <li>Enterprise architecture</li>
-                    <li>Cybersecurity strategy</li>
-                    <li>Identity and access management</li>
-                    <li>Regulatory compliance (FCA, ISO 27001, DORA, GDPR)</li>
-                    <li>Data sovereignty and cloud assurance</li>
+                <p>My commitment to continuous professional development reflects the evolving responsibilities of enterprise technology leadership. Throughout my career, I have complemented practical experience with formal education, professional certification and applied research across technology strategy, cybersecurity, governance and operational resilience.</p>
+                <p>Having completed my MSc in Enterprise IT Management with Distinction at the University of Essex, my continuing development focuses on enterprise governance, commercial leadership, responsible innovation and the strategic application of technology to organisational growth.</p>
+            </div>
+            <section class="content-section academic">
+                <h2>Academic Qualifications</h2>
+                <h3>MSc Enterprise IT Management with Distinction</h3>
+                <p class="record">University of Essex<br><time datetime="2024-04">April 2024</time> – <time datetime="2026-08">August 2026</time></p>
+                <ul>
+                    <li>Member of the inaugural programme cohort.</li>
+                    <li>Computing Student Representative.</li>
+                    <li>Research into automated multi-cloud compliance assurance.</li>
                 </ul>
-
-            </div>
-
-            <!-- Back Link -->
-            <div class="back-link">
-                <a href="index.html">Back to Home</a>
-            </div>
-        </div>
+                <a class="button" href="university-of-essex.html">Explore the University of Essex portfolio</a>
+            </section>
+            <section class="content-section">
+                <h2>Professional Certifications</h2>
+                <div class="entry">
+                    <h3>Microsoft Certified: Cybersecurity Architect Expert</h3>
+                    <p class="record">Microsoft | <time datetime="2026">2026</time></p>
+                </div>
+                <div class="entry">
+                    <h3>Microsoft Certified: Identity and Access Administrator Associate</h3>
+                    <p class="record">Microsoft | <time datetime="2026">2026</time></p>
+                </div>
+                <div class="entry">
+                    <h3>ITIL® 4 Foundation</h3>
+                    <p class="record"><time datetime="2024-01">January 2024</time></p>
+                </div>
+            </section>
+            <section class="content-section">
+                <h2>Foundational Certifications</h2>
+                <div class="entry">
+                    <h3>Microsoft Certified: Azure Fundamentals</h3>
+                    <p class="record">Microsoft | <time datetime="2024">2024</time></p>
+                </div>
+                <div class="entry">
+                    <h3>Microsoft 365 Certified: Fundamentals</h3>
+                    <p class="record">Microsoft | <time datetime="2024">2024</time></p>
+                </div>
+            </section>
+            <section class="content-section history">
+                <h2>Previous Certifications and Professional Training</h2>
+                <div class="entry">
+                    <h3>Microsoft Certified: Information Protection and Compliance Administrator Associate</h3>
+                    <p class="record">Microsoft | <time datetime="2024">2024</time></p>
+                    <p class="type">Previous Certification</p>
+                </div>
+                <div class="entry">
+                    <h3>Integrity Matters</h3>
+                    <p class="record">Chartered Institute for Securities &amp; Investment | <time datetime="2020">2020</time></p>
+                    <p class="type">Professional Assessment</p>
+                </div>
+                <div class="entry">
+                    <h3>Citrix Virtual Apps and Desktops 7 Administration</h3>
+                    <p class="record">QA Ltd | <time datetime="2019">2019</time></p>
+                    <p class="type">Completed Professional Training</p>
+                </div>
+            </section>
+            <section class="content-section">
+                <h2>Professional Membership</h2>
+                <h3>BCS, The Chartered Institute for IT</h3>
+                <p class="record"><span>Student Member</span></p>
+            </section>
+            <section class="content-section">
+                <h2>Applied Research and Innovation</h2>
+                <h3>Automated Multi-Cloud Compliance Assurance Framework (AMCAF)</h3>
+                <p class="description">Developed an independent research framework exploring the automation of regulatory control validation across Microsoft Azure, Amazon Web Services and Google Cloud Platform.</p>
+                <p>The research combines enterprise technology governance, regulatory interpretation, cloud security and automated compliance assurance.</p>
+                <p class="research-link"><a href="https://dma-1970.github.io/AMCAF/index.html">Explore AMCAF research</a></p>
+            </section>
+            <section class="content-section">
+                <h2>Continuing Professional Development</h2>
+                <p>My current professional interests span the decisions technology leaders make about investment, risk and people.</p>
+                <ul class="interests">
+                    <li>Enterprise Technology Strategy</li>
+                    <li>Corporate and Technology Governance</li>
+                    <li>Commercial and Financial Leadership</li>
+                    <li>Artificial Intelligence Governance</li>
+                    <li>Enterprise Architecture</li>
+                    <li>Cybersecurity Strategy</li>
+                    <li>Operational Resilience</li>
+                    <li>People Development and International Leadership</li>
+                </ul>
+            </section>
+        </main>
     </div>
 </body>
 </html>
