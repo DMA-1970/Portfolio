@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -372,13 +372,14 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
+      .post-nominal { font-size: 0.75em; text-transform: none; }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to projects</a>
   <div class="shell">
     <nav class="nav" aria-label="Portfolio navigation">
-      <a class="brand" href="index.html">David Mobolaji Abiodun&nbsp;<span style="font-size: 0.75em; text-transform: none;">MSc</span></a>
+      <a class="brand" href="index.html">David Mobolaji Abiodun&nbsp;<span class="post-nominal">MSc</span></a>
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="university-of-essex.html">MSc portfolio</a>
@@ -426,7 +427,7 @@
             <h2>Projects with enterprise impact</h2>
             <p>Selected work across MillTech, Bank of Singapore and JA Kemp. Each card separates delivered outcomes from active work and reflects my actual role—delivery, leadership, design or oversight.</p>
           </div>
-          <div class="filters" aria-label="Filter projects">
+          <div class="filters" role="group" aria-label="Filter projects">
             <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
             <button class="filter" type="button" data-filter="delivered" aria-pressed="false">Delivered</button>
             <button class="filter" type="button" data-filter="active" aria-pressed="false">Active</button>

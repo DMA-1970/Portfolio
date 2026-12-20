@@ -584,7 +584,7 @@
 
       .chart-thumbnail { max-height: 250px; }
 
-      .chart-thumbnail-container[style*="flex"] { flex-direction: column; align-items: center; }
+      .chart-thumbnail-container.chart-gallery { flex-direction: column; align-items: center; }
 
     }
 
@@ -596,6 +596,7 @@
 
     }
 
+      .chart-gallery { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
   </style>
 
 </head>
@@ -720,7 +721,7 @@
 
             <h4 class="interpretation-title">Comparison Interpretation — Diet A vs Diet B</h4>
 
-            <div class="chart-thumbnail-container" style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <div class="chart-thumbnail-container chart-gallery">
               <a href="Worksheets/Diet A.jpg" class="chart-thumbnail-link" target="_blank">
                 <img src="Worksheets/Diet A.jpg" alt="Diet A Histogram" class="chart-thumbnail">
                 <span class="chart-thumbnail-caption">Click to view full-size: Diet A.jpg</span>

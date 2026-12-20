@@ -1,10 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>AI on OpenStack (TensorFlow/Keras + FastAPI) - David Mobolaji Abiodun MSc</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="E-portfolio evidence: building and deploying a simple image recognition model using TensorFlow/Keras and FastAPI on OpenStack." />
+  <meta charset="utf-8">
+  <title>AI on OpenStack: TensorFlow and FastAPI | David Mobolaji Abiodun MSc</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E-portfolio evidence: building and deploying a simple image recognition model using TensorFlow/Keras and FastAPI on OpenStack.">
   <style>
     :root {
       --bg: #ffffff;
@@ -37,17 +37,18 @@
     .figure { border: 1px dashed var(--line); background: #fcfcfc; padding: .75rem; border-radius: 8px; }
     .figure img { max-width: 100%; height: auto; border-radius: 8px; }
     .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; background: #f0f0f0; border: 1px solid #e0e0e0; border-radius: 6px; padding: 0 .35rem; }
+      .footer-note { margin-top: 2rem; }
   </style>
 </head>
 <body>
-  <div class="container" role="main">
+  <main class="container">
     <p class="breadcrumb small">
-      <a href="/Portfolio/Module6.html">← Back to Module 6</a>
+      <a href="../../Module6.html">← Back to Module 6</a>
     </p>
 
     <header>
       <h1>Image Recognition on OpenStack (TensorFlow/Keras + FastAPI)</h1>
-      <p class="muted">Module 6 • Cloud, AI & MLOps-lite • Date: <strong>October 2025</strong></p>
+      <p class="muted">Module 6 • Cloud, AI &amp; MLOps-lite • Date: <strong>October 2025</strong></p>
       <div>
         <span class="tag">TensorFlow/Keras</span>
         <span class="tag">FastAPI</span>
@@ -174,17 +175,6 @@ async def predict(file: UploadFile = File(...), top_k: int = 3):
         <li>Docker: build/push log or <code>docker ps</code> on the VM. <strong><!-- TODO --></strong></li>
         <li>Training output showing final accuracy <code>0.6087</code>. <strong><!-- TODO --></strong></li>
       </ul>
-
-      <div class="grid">
-        <figure class="figure">
-          <img src="/Portfolio/assets/img/TODO-healthcheck.png" alt="Health check response screenshot">
-          <figcaption class="small muted">Figure 1: Health check of the deployed API.</figcaption>
-        </figure>
-        <figure class="figure">
-          <img src="/Portfolio/assets/img/TODO-predict.png" alt="Prediction JSON screenshot">
-          <figcaption class="small muted">Figure 2: Example JSON from <code>/predict</code>.</figcaption>
-        </figure>
-      </div>
     </section>
 
     <section class="card" aria-labelledby="discussion">
@@ -252,19 +242,19 @@ async def predict(file: UploadFile = File(...), top_k: int = 3):
     <section class="card" aria-labelledby="refs">
       <h2 id="refs">References (Harvard)</h2>
       <p class="muted small">
-        TensorFlow. (2024) <em>TensorFlow: An end-to-end open-source machine learning platform.</em><br />
-        FastAPI. (2024) <em>FastAPI: High-performance web framework for building APIs with Python.</em><br />
+        TensorFlow. (2024) <em>TensorFlow: An end-to-end open-source machine learning platform.</em><br>
+        FastAPI. (2024) <em>FastAPI: High-performance web framework for building APIs with Python.</em><br>
         OpenStack Foundation. (2024) <em>OpenStack Documentation.</em>
       </p>
     </section>
 
-    <footer class="muted small" style="margin-top: 2rem;">
+    <footer class="muted small footer-note">
       <p>
         © <span id="year"></span> David Mobolaji Abiodun MSc •
-        <a href="/Portfolio/Module6.html">Back to Module 6</a>
+        <a href="../../Module6.html">Back to Module 6</a>
       </p>
     </footer>
-  </div>
+  </main>
 
   <script>
     // Tiny enhancement: current year in footer

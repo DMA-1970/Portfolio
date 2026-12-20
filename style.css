@@ -4,7 +4,7 @@
 /* ========== Theme (easy swap background here) ========== */
 :root {
   /* Switch the background by changing this line */
-  --bg-img: url('assets/Eko Atlantic -13.jpg');
+  --bg-img: linear-gradient(135deg, #0f2038 0%, #192d46 50%, #14233c 100%);
   /* e.g. alternative: url('assets/DJI_20240318131045_0091_D.JPG'); */
   --text: #d4dff5;
   --text-secondary: #b8c5e0;
