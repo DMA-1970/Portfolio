@@ -339,7 +339,9 @@
 
             display: grid;
 
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            grid-auto-rows: 1fr;
 
             gap: 18px;
 
@@ -434,6 +436,8 @@
         }
 
         .nav-card-title {
+
+            text-wrap: balance;
 
             font-size: 1.15em;
 
@@ -831,33 +835,13 @@
 
             <div class="nav-grid">
 
-                <a href="university-of-essex.html" class="nav-card">
-
-                    <span class="nav-card-icon">🎓</span>
-
-                    <div class="nav-card-title">MSc Enterprise IT Management with Distinction</div>
-
-                    <div class="nav-card-desc">University of Essex<br>April 2024 &ndash; August 2026</div>
-
-                </a>
-
                 <a href="cv.html" class="nav-card">
 
                     <span class="nav-card-icon">📄</span>
 
                     <div class="nav-card-title">Professional CV</div>
 
-                    <div class="nav-card-desc">Comprehensive career history, skills, and professional experience in enterprise IT</div>
-
-                </a>
-
-                <a href="continuous-development.html" class="nav-card">
-
-                    <span class="nav-card-icon">📚</span>
-
-                    <div class="nav-card-title">Continuous Development</div>
-
-                    <div class="nav-card-desc">Ongoing learning, certifications, and professional development journey</div>
+                    <div class="nav-card-desc">Explore my career history, leadership experience and professional achievements.</div>
 
                 </a>
 
@@ -867,7 +851,27 @@
 
                     <div class="nav-card-title">Enterprise Technology Projects</div>
 
-                    <div class="nav-card-desc">Selected work across service transformation, cloud, cybersecurity, workplace expansion and AI governance</div>
+                    <div class="nav-card-desc">Discover how I have delivered technology transformation, operational resilience and commercial value.</div>
+
+                </a>
+
+                <a href="university-of-essex.html" class="nav-card">
+
+                    <span class="nav-card-icon">🎓</span>
+
+                    <div class="nav-card-title">MSc Enterprise IT Management with Distinction</div>
+
+                    <div class="nav-card-desc">Explore my academic journey, applied research and AMCAF framework at the University of Essex.</div>
+
+                </a>
+
+                <a href="continuous-development.html" class="nav-card">
+
+                    <span class="nav-card-icon">📚</span>
+
+                    <div class="nav-card-title">Continuous Professional Development</div>
+
+                    <div class="nav-card-desc">View my professional certifications, specialist training and continuing development.</div>
 
                 </a>
 
